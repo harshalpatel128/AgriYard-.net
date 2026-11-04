@@ -1,0 +1,87 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="AgriYard.AdminMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriYard Admin Portal</title>
+
+    <%-- Admin & Core Stylesheets --%>
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/site.css?v=20261129") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/validation.css?v=20261129") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/market.css?v=20261129") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/admin.css?v=20261129") %>" />
+
+    <asp:ContentPlaceHolder ID="AdminHeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="admin-page-wrapper">
+    <form id="adminForm" runat="server" enctype="multipart/form-data">
+        <%-- Top Header (AgriYard Admin left, Admin Panel right) --%>
+        <header class="admin-header">
+            <div class="admin-header-inner">
+                <a href="<%= ResolveUrl("~/AdminDashboard.aspx") %>" class="admin-brand-title">
+                    AgriYard Admin
+                </a>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <a href="<%= ResolveUrl("~/Default.aspx") %>" class="btn btn-outline" style="font-size: 13px; padding: 6px 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border-radius: 20px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        <span>View User Site</span>
+                    </a>
+                    <div class="admin-badge-label">
+                        Admin Panel
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <%-- Two Column Admin Shell --%>
+        <div class="admin-shell">
+            <%-- Left Sidebar Navigation --%>
+            <aside class="admin-sidebar">
+                <ul class="admin-nav-list">
+                    <li class="admin-nav-item">
+                        <a href="<%= ResolveUrl("~/AdminDashboard.aspx") %>" class="admin-nav-btn <%= GetActiveAdminClass("dashboard") %>">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 10px; flex-shrink: 0;"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="<%= ResolveUrl("~/AdminManageData.aspx") %>" class="admin-nav-btn <%= GetActiveAdminClass("managedata") %>">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 10px; flex-shrink: 0;"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                            <span>Manage Data</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="<%= ResolveUrl("~/AdminUsersAlerts.aspx") %>" class="admin-nav-btn <%= GetActiveAdminClass("usersalerts") %>">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 10px; flex-shrink: 0;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <span>Users &amp; Alerts</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="<%= ResolveUrl("~/AdminSettings.aspx") %>" class="admin-nav-btn <%= GetActiveAdminClass("settings") %>">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 10px; flex-shrink: 0;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li class="admin-nav-item" style="margin-top: 24px; padding-top: 14px; border-top: 1px solid #e2eae2;">
+                        <a href="<%= ResolveUrl("~/Default.aspx") %>" class="admin-nav-btn" style="color: #5c6f5c;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 10px; flex-shrink: 0;"><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+                            <span>View Public Site</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <%-- Main Content Workspace --%>
+            <main class="admin-main-content">
+                <asp:ContentPlaceHolder ID="AdminMainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
+        </div>
+    </form>
+
+    <script src="<%= ResolveUrl("~/Scripts/site.js") %>"></script>
+</body>
+</html>
+

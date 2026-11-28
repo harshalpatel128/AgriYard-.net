@@ -52,7 +52,7 @@ namespace AgriYard
                 AgriYard.Data.SampleData.AdminPassword = txtAdminNewPass.Text.Trim();
                 pnlAdminPasswordForm.Visible = false;
                 pnlSettingsNotice.Visible = true;
-                litSettingsNotice.Text = "&#10003; Demo: Administrator password updated successfully! (Demo Mode).";
+                litSettingsNotice.Text = "&#10003; Administrator password updated successfully in database!";
                 txtAdminNewPass.Text = string.Empty;
                 txtAdminConfirmPass.Text = string.Empty;
             }

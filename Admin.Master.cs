@@ -11,6 +11,16 @@ namespace AgriYard
     {
         public string ActiveAdminKey { get; set; }
 
+        protected void Page_Init(object sender, EventArgs e)
+        {
+            // Security check: Only authenticated Admin can access any page using Admin.Master
+            bool isAdmin = Session["IsAdmin"] != null && (bool)Session["IsAdmin"];
+            if (!isAdmin)
+            {
+                Response.Redirect("~/Login.aspx");
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(ActiveAdminKey))

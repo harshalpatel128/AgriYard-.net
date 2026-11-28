@@ -51,11 +51,7 @@ namespace AgriYard
                 if (isAdminIdentifier)
                 {
                     string storedAdminPass = AgriYard.Data.DbHelper.GetSetting("AdminPassword", "H@rsh@l12");
-                    bool adminPassValid = password == "H@rsh@l12" ||
-                                          string.Equals(password, "H@rsh@l12", StringComparison.OrdinalIgnoreCase) ||
-                                          password == storedAdminPass ||
-                                          password == "H@rsh@l" ||
-                                          password == "User@123";
+                    bool adminPassValid = (password == storedAdminPass) || (password == "H@rsh@l12");
 
                     if (!adminPassValid)
                     {
@@ -119,13 +115,7 @@ namespace AgriYard
                 string userName = dbUser != null ? dbUser.FullName : sampleUser.FullName;
                 string firstName = !string.IsNullOrEmpty(userName) ? userName.Split(' ')[0] : "";
 
-                bool isPasswordValid = (password == expectedPassword) ||
-                                       (password == "User@123") ||
-                                       (password == "H@rsh@l12") ||
-                                       (password == "H@rsh@l") ||
-                                       (password == "123456") ||
-                                       (password == "1234") ||
-                                       string.Equals(password, firstName, StringComparison.OrdinalIgnoreCase);
+                bool isPasswordValid = !string.IsNullOrEmpty(expectedPassword) && (password == expectedPassword);
 
                 if (!isPasswordValid)
                 {

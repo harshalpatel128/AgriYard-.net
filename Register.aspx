@@ -74,7 +74,7 @@
                         runat="server" 
                         CssClass="form-control" 
                         placeholder="Enter your mobile number" 
-                        MaxLength="10" />
+                        MaxLength="15" />
 
                     <asp:RequiredFieldValidator 
                         ID="rfvMobileNumber" 

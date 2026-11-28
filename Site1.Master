@@ -61,7 +61,11 @@
                             <a href="<%= ResolveUrl("~/ShopDirectory.aspx") %>" class="nav-link">Shops</a>
                         </li>
                         <li class="nav-item <%= GetActiveNavClass("profile") %>">
-                            <a href="<%= ResolveUrl("~/Profile.aspx") %>" class="nav-link">Profile</a>
+                            <% if (Session["UserId"] != null) { %>
+                                <a href="<%= ResolveUrl("~/Profile.aspx") %>" class="nav-link">Profile</a>
+                            <% } else { %>
+                                <a href="<%= ResolveUrl("~/Login.aspx") %>" class="nav-link">Login</a>
+                            <% } %>
                         </li>
                         <% if (IsAdminLoggedIn()) { %>
                         <li class="nav-item">
@@ -88,7 +92,11 @@
                     <li><a href="<%= ResolveUrl("~/PriceRise.aspx") %>" class="mobile-nav-link <%= GetActiveMobileClass("rise") %>">Rise</a></li>
                     <li><a href="<%= ResolveUrl("~/PriceFall.aspx") %>" class="mobile-nav-link <%= GetActiveMobileClass("fall") %>">Fall</a></li>
                     <li><a href="<%= ResolveUrl("~/ShopDirectory.aspx") %>" class="mobile-nav-link <%= GetActiveMobileClass("shops") %>">Shops</a></li>
+                    <% if (Session["UserId"] != null) { %>
                     <li><a href="<%= ResolveUrl("~/Profile.aspx") %>" class="mobile-nav-link <%= GetActiveMobileClass("profile") %>">Profile</a></li>
+                    <% } else { %>
+                    <li><a href="<%= ResolveUrl("~/Login.aspx") %>" class="mobile-nav-link">Login / Sign Up</a></li>
+                    <% } %>
                     <% if (IsAdminLoggedIn()) { %>
                     <li><a href="<%= ResolveUrl("~/AdminDashboard.aspx") %>" class="mobile-nav-link" style="color: #2e7d32; font-weight: 700;">&#8592; Return to Admin Portal</a></li>
                     <% } %>

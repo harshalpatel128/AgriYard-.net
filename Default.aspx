@@ -10,7 +10,7 @@
         <%-- Top Header Row: Greeting & Current Date Badge (Page 4) --%>
         <div class="dash-header-row">
             <div>
-                <h1 class="dash-greeting-title">Good Morning!</h1>
+                <h1 class="dash-greeting-title"><asp:Literal ID="litGreeting" runat="server">Good Morning!</asp:Literal></h1>
                 <p class="dash-greeting-sub">Check today's market rates</p>
             </div>
             <div>

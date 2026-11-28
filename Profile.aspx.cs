@@ -20,9 +20,15 @@ namespace AgriYard
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["UserId"] == null)
+            {
+                Response.Redirect("~/Login.aspx");
+                return;
+            }
+
             if (!IsPostBack)
             {
-                int userId = Session["UserId"] != null ? Convert.ToInt32(Session["UserId"]) : 1;
+                int userId = Convert.ToInt32(Session["UserId"]);
                 var user = DbHelper.GetUserById(userId) ?? SampleData.CurrentUser;
                 if (user != null)
                 {

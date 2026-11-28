@@ -13,6 +13,7 @@ namespace AgriYard
     public partial class Default : Page
     {
         // Controls declared in Default.aspx
+        protected Literal litGreeting;
         protected Literal litTodayDate;
         protected TextBox txtDashboardSearch;
         protected Repeater rptMarketingYards;
@@ -24,15 +25,26 @@ namespace AgriYard
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UserId"] == null)
-            {
-                Response.Redirect("~/Login.aspx");
-                return;
-            }
-
             if (!IsPostBack)
             {
                 litTodayDate.Text = DateTime.Now.ToString("dd MMM yyyy");
+
+                string greetingTime = "Good Day";
+                int hour = DateTime.Now.Hour;
+                if (hour < 12) greetingTime = "Good Morning";
+                else if (hour < 17) greetingTime = "Good Afternoon";
+                else greetingTime = "Good Evening";
+
+                if (Session["UserFullName"] != null && !string.IsNullOrEmpty(Session["UserFullName"].ToString()))
+                {
+                    string fname = Session["UserFullName"].ToString().Trim().Split(' ')[0];
+                    litGreeting.Text = string.Format("{0}, {1}!", greetingTime, Server.HtmlEncode(fname));
+                }
+                else
+                {
+                    litGreeting.Text = string.Format("{0}!", greetingTime);
+                }
+
                 BindDashboardData();
             }
         }

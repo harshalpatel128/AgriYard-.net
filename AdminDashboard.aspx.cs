@@ -48,6 +48,7 @@ namespace AgriYard
 
         // Yard-specific crop rate controls
         protected DropDownList ddlYardFilterRates;
+        protected Literal litRatesActiveYard;
         protected Panel pnlYardRatesFeedback;
         protected Literal litYardRatesFeedback;
         protected Repeater rptYardCropRates;
@@ -352,14 +353,18 @@ namespace AgriYard
 
         private void BindYardCropRates()
         {
-            string selectedYard = ddlYardFilterRates.SelectedValue;
-            if (string.IsNullOrEmpty(selectedYard) && ddlYardFilterRates.Items.Count > 0)
+            string selectedYard = ddlMasterYardSelector.SelectedValue;
+            if (string.IsNullOrEmpty(selectedYard) && ddlMasterYardSelector.Items.Count > 0)
             {
-                selectedYard = ddlYardFilterRates.Items[0].Value;
-                ddlYardFilterRates.SelectedValue = selectedYard;
+                selectedYard = ddlMasterYardSelector.Items[0].Value;
             }
 
-            litAddCropYardName.Text = ddlYardFilterRates.SelectedItem != null ? ddlYardFilterRates.SelectedItem.Text : selectedYard;
+            if (ddlYardFilterRates.Items.FindByValue(selectedYard) != null)
+                ddlYardFilterRates.SelectedValue = selectedYard;
+
+            string yardName = ddlMasterYardSelector.SelectedItem != null ? ddlMasterYardSelector.SelectedItem.Text : "Rajkot Marketing Yard";
+            litRatesActiveYard.Text = yardName;
+            litAddCropYardName.Text = yardName;
 
             var rates = SampleData.GetDailyMarketRates(selectedYard);
             rptYardCropRates.DataSource = rates;
@@ -465,8 +470,8 @@ namespace AgriYard
             LoadSelectedRate();
 
             pnlYardRatesFeedback.Visible = true;
-            litYardRatesFeedback.Text = string.Format("&#10003; Successfully added/updated crop <strong>{0} ({1})</strong> for <strong>{2}</strong>! (Arrival: {3} Bags, Min: &#8377;{4}, Avg: &#8377;{5}, Max: &#8377;{6})",
-                cropName, cropGuj, ddlYardFilterRates.SelectedItem.Text, arrival, min, avg, max);
+            litYardRatesFeedback.Text = string.Format("&#10003; Successfully added/updated crop <strong>{0}</strong> for <strong>{1}</strong>! (Arrival: {2} Bags, Min: &#8377;{3}, Avg: &#8377;{4}, Max: &#8377;{5})",
+                cropName, ddlYardFilterRates.SelectedItem.Text, arrival, min, avg, max);
         }
 
         protected void ddlCropOrYard_Changed(object sender, EventArgs e)
@@ -476,12 +481,19 @@ namespace AgriYard
 
         private void LoadSelectedRate()
         {
-            if (ddlSelectCrop.Items.Count == 0 || ddlSelectYard.Items.Count == 0) return;
+            if (ddlSelectCrop.Items.Count == 0) return;
+
+            string masterYard = ddlMasterYardSelector.SelectedValue;
+            if (!string.IsNullOrEmpty(masterYard) && ddlSelectYard.Items.FindByValue(masterYard) != null)
+            {
+                ddlSelectYard.SelectedValue = masterYard;
+            }
 
             string cropId = ddlSelectCrop.SelectedValue;
             string yardId = ddlSelectYard.SelectedValue;
 
-            litCropSubhead.Text = ddlSelectCrop.SelectedItem.Text + " — " + ddlSelectYard.SelectedItem.Text;
+            string yardName = ddlMasterYardSelector.SelectedItem != null ? ddlMasterYardSelector.SelectedItem.Text : (ddlSelectYard.SelectedItem != null ? ddlSelectYard.SelectedItem.Text : "Rajkot Marketing Yard");
+            litCropSubhead.Text = ddlSelectCrop.SelectedItem.Text + " — " + yardName;
 
             var rate = SampleData.GetRate(cropId, yardId);
             if (rate != null)
@@ -536,12 +548,12 @@ namespace AgriYard
         // --- SHOP MANAGEMENT ---
         private void BindAdminShops()
         {
-            string selectedYard = ddlFilterShopsYard.SelectedValue;
+            string selectedYard = ddlMasterYardSelector.SelectedValue;
             var allShops = SampleData.GetAllShops();
 
-            if (!string.IsNullOrEmpty(selectedYard) && !selectedYard.Equals("all", StringComparison.OrdinalIgnoreCase))
+            if (!string.IsNullOrEmpty(selectedYard))
             {
-                string yardText = ddlFilterShopsYard.SelectedItem != null ? ddlFilterShopsYard.SelectedItem.Text : "";
+                string yardText = ddlMasterYardSelector.SelectedItem != null ? ddlMasterYardSelector.SelectedItem.Text : "";
                 allShops = allShops.Where(s =>
                     s.AssociatedYard.IndexOf(selectedYard, StringComparison.OrdinalIgnoreCase) >= 0 ||
                     (!string.IsNullOrEmpty(yardText) && s.AssociatedYard.IndexOf(yardText, StringComparison.OrdinalIgnoreCase) >= 0)
@@ -560,9 +572,9 @@ namespace AgriYard
             rptAdminShops.DataBind();
 
             // Auto-sync Add Shop Yard dropdown
-            if (ddlFilterShopsYard.SelectedItem != null && !ddlFilterShopsYard.SelectedValue.Equals("all", StringComparison.OrdinalIgnoreCase))
+            if (ddlMasterYardSelector.SelectedItem != null)
             {
-                var match = ddlNewShopYard.Items.FindByText(ddlFilterShopsYard.SelectedItem.Text);
+                var match = ddlNewShopYard.Items.FindByText(ddlMasterYardSelector.SelectedItem.Text);
                 if (match != null) ddlNewShopYard.SelectedValue = match.Value;
             }
         }
@@ -580,9 +592,9 @@ namespace AgriYard
             if (pnlAddShopForm.Visible)
             {
                 pnlEditShopForm.Visible = false;
-                if (ddlFilterShopsYard.SelectedItem != null && !ddlFilterShopsYard.SelectedValue.Equals("all", StringComparison.OrdinalIgnoreCase))
+                if (ddlMasterYardSelector.SelectedItem != null)
                 {
-                    var match = ddlNewShopYard.Items.FindByText(ddlFilterShopsYard.SelectedItem.Text);
+                    var match = ddlNewShopYard.Items.FindByText(ddlMasterYardSelector.SelectedItem.Text);
                     if (match != null) ddlNewShopYard.SelectedValue = match.Value;
                 }
             }
@@ -594,7 +606,7 @@ namespace AgriYard
             string shopName = txtNewShopName.Text.Trim();
             string owner = txtNewShopOwner.Text.Trim();
             string phone = txtNewShopPhone.Text.Trim();
-            string yard = ddlNewShopYard.SelectedItem != null ? ddlNewShopYard.SelectedItem.Text : "Rajkot Marketing Yard";
+            string yard = ddlMasterYardSelector.SelectedItem != null ? ddlMasterYardSelector.SelectedItem.Text : "Rajkot Marketing Yard";
 
             if (string.IsNullOrEmpty(shopName) || string.IsNullOrEmpty(phone))
             {

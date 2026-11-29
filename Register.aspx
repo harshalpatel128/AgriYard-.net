@@ -132,12 +132,12 @@
                 <%-- 4. User Role Selection Field --%>
                 <div class="form-group">
                     <asp:Label ID="lblRole" runat="server" AssociatedControlID="ddlRole" CssClass="form-label">
-                        Account Type / Role (તમારી ભૂમિકા પસંદ કરો)
+                        Account Type / Role
                     </asp:Label>
                     <asp:DropDownList ID="ddlRole" runat="server" CssClass="form-control" Style="height: 44px; font-weight: 600; cursor: pointer;">
-                        <asp:ListItem Value="Farmer" Selected="True">&#127793; Farmer (ખેડૂત / કૃષિકાર)</asp:ListItem>
-                        <asp:ListItem Value="Trader">&#128188; Trader (વેપારી / કમિશન એજન્ટ)</asp:ListItem>
-                        <asp:ListItem Value="Shop Owner">&#127978; Shop Owner (દુકાનદાર / મર્ચન્ટ)</asp:ListItem>
+                        <asp:ListItem Value="Farmer" Selected="True">&#127793; Farmer</asp:ListItem>
+                        <asp:ListItem Value="Trader">&#128188; Trader</asp:ListItem>
+                        <asp:ListItem Value="Shop Owner">&#127978; Shop Owner</asp:ListItem>
                     </asp:DropDownList>
                 </div>
 

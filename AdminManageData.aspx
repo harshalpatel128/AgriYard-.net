@@ -319,7 +319,7 @@
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                     </div>
                     <div>
-                        <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: #2e7d32;">Step 1: Select APMC Yard / યાર્ડ પસંદ કરો</div>
+                        <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: #2e7d32;">Step 1: Select APMC Yard</div>
                         <div style="font-size: 14px; font-weight: 600; color: #1b5e20;">Choose a marketing yard to view &amp; manage shops:</div>
                     </div>
                 </div>
@@ -333,7 +333,7 @@
             <%-- Edit Shop Panel --%>
             <asp:Panel ID="pnlEditManageShopForm" runat="server" Visible="false" Style="background: #fffdf5; border: 2px solid #fbc02d; border-radius: 12px; padding: 20px; margin-bottom: 22px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                    <h4 style="font-size: 15px; font-weight: 700; color: #5d4037; margin: 0;">✏️ Edit Shop Details / દુકાનની વિગતોમાં ફેરફાર કરો</h4>
+                    <h4 style="font-size: 15px; font-weight: 700; color: #5d4037; margin: 0;">✏️ Edit Shop Details</h4>
                     <asp:LinkButton ID="btnCloseEditManageShop" runat="server" OnClick="btnCancelEditManageShop_Click" Style="color: #8d6e63; font-size: 16px; text-decoration: none;">✕</asp:LinkButton>
                 </div>
                 <asp:HiddenField ID="hfManageEditShopId" runat="server" />

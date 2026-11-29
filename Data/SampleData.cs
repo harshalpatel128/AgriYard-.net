@@ -115,7 +115,7 @@ namespace AgriYard.Data
                 new MarketRateModel
                 {
                     CropId = "wheat",
-                    CropDisplayName = "Wheat (Ghau)",
+                    CropDisplayName = "Wheat",
                     YardId = "rajkot",
                     YardName = "Rajkot Marketing Yard",
                     ArrivalBags = 980,
@@ -160,7 +160,7 @@ namespace AgriYard.Data
                 new MarketRateModel
                 {
                     CropId = "cotton",
-                    CropDisplayName = "Cotton (Kapas)",
+                    CropDisplayName = "Cotton",
                     YardId = "rajkot",
                     YardName = "Rajkot Marketing Yard",
                     ArrivalBags = 1020,
@@ -190,7 +190,7 @@ namespace AgriYard.Data
                 new MarketRateModel
                 {
                     CropId = "garlic",
-                    CropDisplayName = "Garlic (Lasan)",
+                    CropDisplayName = "Garlic",
                     YardId = "rajkot",
                     YardName = "Rajkot Marketing Yard",
                     ArrivalBags = 560,
@@ -203,44 +203,44 @@ namespace AgriYard.Data
                     Direction = "Rise"
                 },
                 // Jetpur Marketing Yard Crops & Rates
-                new MarketRateModel { CropId = "wheat", CropDisplayName = "Wheat (Ghau)", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 860, TotalQuantityKg = 17200, MinPrice = 610, AvgPrice = 665, MaxPrice = 715, PriceChange = 45, PercentageChange = 7.25m, Direction = "Rise" },
+                new MarketRateModel { CropId = "wheat", CropDisplayName = "Wheat", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 860, TotalQuantityKg = 17200, MinPrice = 610, AvgPrice = 665, MaxPrice = 715, PriceChange = 45, PercentageChange = 7.25m, Direction = "Rise" },
                 new MarketRateModel { CropId = "soyabean", CropDisplayName = "Soyabean", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 680, TotalQuantityKg = 13600, MinPrice = 590, AvgPrice = 640, MaxPrice = 690, PriceChange = 30, PercentageChange = 4.91m, Direction = "Rise" },
                 new MarketRateModel { CropId = "chana", CropDisplayName = "Chana", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 580, TotalQuantityKg = 11600, MinPrice = 530, AvgPrice = 580, MaxPrice = 630, PriceChange = -20, PercentageChange = -3.33m, Direction = "Fall" },
-                new MarketRateModel { CropId = "cotton", CropDisplayName = "Cotton (Kapas)", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 920, TotalQuantityKg = 18400, MinPrice = 750, AvgPrice = 820, MaxPrice = 890, PriceChange = 80, PercentageChange = 10.81m, Direction = "Rise" },
-                new MarketRateModel { CropId = "tuver", CropDisplayName = "Tuver (Tuver Dal)", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 520, TotalQuantityKg = 10400, MinPrice = 710, AvgPrice = 770, MaxPrice = 830, PriceChange = 40, PercentageChange = 5.48m, Direction = "Rise" },
-                new MarketRateModel { CropId = "garlic", CropDisplayName = "Garlic (Lasan)", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 460, TotalQuantityKg = 9200, MinPrice = 920, AvgPrice = 1010, MaxPrice = 1100, PriceChange = 50, PercentageChange = 5.21m, Direction = "Rise" },
-                new MarketRateModel { CropId = "groundnut", CropDisplayName = "Groundnut (Magfali)", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 1150, TotalQuantityKg = 23000, MinPrice = 1150, AvgPrice = 1280, MaxPrice = 1390, PriceChange = 90, PercentageChange = 7.56m, Direction = "Rise" },
-                new MarketRateModel { CropId = "cumin", CropDisplayName = "Cumin (Jeeru)", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 380, TotalQuantityKg = 7600, MinPrice = 2450, AvgPrice = 2680, MaxPrice = 2900, PriceChange = 70, PercentageChange = 2.68m, Direction = "Rise" },
+                new MarketRateModel { CropId = "cotton", CropDisplayName = "Cotton", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 920, TotalQuantityKg = 18400, MinPrice = 750, AvgPrice = 820, MaxPrice = 890, PriceChange = 80, PercentageChange = 10.81m, Direction = "Rise" },
+                new MarketRateModel { CropId = "tuver", CropDisplayName = "Tuver", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 520, TotalQuantityKg = 10400, MinPrice = 710, AvgPrice = 770, MaxPrice = 830, PriceChange = 40, PercentageChange = 5.48m, Direction = "Rise" },
+                new MarketRateModel { CropId = "garlic", CropDisplayName = "Garlic", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 460, TotalQuantityKg = 9200, MinPrice = 920, AvgPrice = 1010, MaxPrice = 1100, PriceChange = 50, PercentageChange = 5.21m, Direction = "Rise" },
+                new MarketRateModel { CropId = "groundnut", CropDisplayName = "Groundnut", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 1150, TotalQuantityKg = 23000, MinPrice = 1150, AvgPrice = 1280, MaxPrice = 1390, PriceChange = 90, PercentageChange = 7.56m, Direction = "Rise" },
+                new MarketRateModel { CropId = "cumin", CropDisplayName = "Cumin", YardId = "jetpur", YardName = "Jetpur Marketing Yard", ArrivalBags = 380, TotalQuantityKg = 7600, MinPrice = 2450, AvgPrice = 2680, MaxPrice = 2900, PriceChange = 70, PercentageChange = 2.68m, Direction = "Rise" },
 
                 // Morbi Marketing Yard Crops & Rates
-                new MarketRateModel { CropId = "wheat", CropDisplayName = "Wheat (Ghau)", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 810, TotalQuantityKg = 16200, MinPrice = 605, AvgPrice = 660, MaxPrice = 710, PriceChange = 35, PercentageChange = 5.60m, Direction = "Rise" },
+                new MarketRateModel { CropId = "wheat", CropDisplayName = "Wheat", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 810, TotalQuantityKg = 16200, MinPrice = 605, AvgPrice = 660, MaxPrice = 710, PriceChange = 35, PercentageChange = 5.60m, Direction = "Rise" },
                 new MarketRateModel { CropId = "soyabean", CropDisplayName = "Soyabean", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 640, TotalQuantityKg = 12800, MinPrice = 600, AvgPrice = 650, MaxPrice = 700, PriceChange = 40, PercentageChange = 6.56m, Direction = "Rise" },
                 new MarketRateModel { CropId = "chana", CropDisplayName = "Chana", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 540, TotalQuantityKg = 10800, MinPrice = 535, AvgPrice = 585, MaxPrice = 635, PriceChange = -15, PercentageChange = -2.50m, Direction = "Fall" },
-                new MarketRateModel { CropId = "cotton", CropDisplayName = "Cotton (Kapas)", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 980, TotalQuantityKg = 19600, MinPrice = 760, AvgPrice = 830, MaxPrice = 900, PriceChange = 90, PercentageChange = 12.16m, Direction = "Rise" },
-                new MarketRateModel { CropId = "tuver", CropDisplayName = "Tuver (Tuver Dal)", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 490, TotalQuantityKg = 9800, MinPrice = 715, AvgPrice = 775, MaxPrice = 835, PriceChange = 40, PercentageChange = 5.44m, Direction = "Rise" },
-                new MarketRateModel { CropId = "garlic", CropDisplayName = "Garlic (Lasan)", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 390, TotalQuantityKg = 7800, MinPrice = 940, AvgPrice = 1030, MaxPrice = 1120, PriceChange = 60, PercentageChange = 6.19m, Direction = "Rise" },
-                new MarketRateModel { CropId = "groundnut", CropDisplayName = "Groundnut (Magfali)", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 1020, TotalQuantityKg = 20400, MinPrice = 1140, AvgPrice = 1270, MaxPrice = 1380, PriceChange = 80, PercentageChange = 6.72m, Direction = "Rise" },
-                new MarketRateModel { CropId = "cumin", CropDisplayName = "Cumin (Jeeru)", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 480, TotalQuantityKg = 9600, MinPrice = 2400, AvgPrice = 2650, MaxPrice = 2880, PriceChange = 110, PercentageChange = 4.33m, Direction = "Rise" }
+                new MarketRateModel { CropId = "cotton", CropDisplayName = "Cotton", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 980, TotalQuantityKg = 19600, MinPrice = 760, AvgPrice = 830, MaxPrice = 900, PriceChange = 90, PercentageChange = 12.16m, Direction = "Rise" },
+                new MarketRateModel { CropId = "tuver", CropDisplayName = "Tuver", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 490, TotalQuantityKg = 9800, MinPrice = 715, AvgPrice = 775, MaxPrice = 835, PriceChange = 40, PercentageChange = 5.44m, Direction = "Rise" },
+                new MarketRateModel { CropId = "garlic", CropDisplayName = "Garlic", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 390, TotalQuantityKg = 7800, MinPrice = 940, AvgPrice = 1030, MaxPrice = 1120, PriceChange = 60, PercentageChange = 6.19m, Direction = "Rise" },
+                new MarketRateModel { CropId = "groundnut", CropDisplayName = "Groundnut", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 1020, TotalQuantityKg = 20400, MinPrice = 1140, AvgPrice = 1270, MaxPrice = 1380, PriceChange = 80, PercentageChange = 6.72m, Direction = "Rise" },
+                new MarketRateModel { CropId = "cumin", CropDisplayName = "Cumin", YardId = "morbi", YardName = "Morbi Marketing Yard", ArrivalBags = 480, TotalQuantityKg = 9600, MinPrice = 2400, AvgPrice = 2650, MaxPrice = 2880, PriceChange = 110, PercentageChange = 4.33m, Direction = "Rise" }
             };
 
             // 4. Price Rise / Top Gainers (Page 12 of PDF)
             _gainers = new List<MarketRateModel>
             {
-                new MarketRateModel { CropDisplayName = "Cotton (Kapas)", AvgPrice = 810, PriceChange = 120, PercentageChange = 17.39m, CropId = "cotton" },
-                new MarketRateModel { CropDisplayName = "Soyabean",       AvgPrice = 650, PriceChange = 80,  PercentageChange = 14.04m, CropId = "soyabean" },
-                new MarketRateModel { CropDisplayName = "Wheat (Ghau)",   AvgPrice = 670, PriceChange = 60,  PercentageChange = 9.84m,  CropId = "wheat" },
-                new MarketRateModel { CropDisplayName = "Tuver",          AvgPrice = 760, PriceChange = 50,  PercentageChange = 7.25m,  CropId = "tuver" },
-                new MarketRateModel { CropDisplayName = "Garlic (Lasan)", AvgPrice = 1020, PriceChange = 60, PercentageChange = 6.32m,  CropId = "garlic" }
+                new MarketRateModel { CropDisplayName = "Cotton", AvgPrice = 810, PriceChange = 120, PercentageChange = 17.39m, CropId = "cotton" },
+                new MarketRateModel { CropDisplayName = "Soyabean", AvgPrice = 650, PriceChange = 80,  PercentageChange = 14.04m, CropId = "soyabean" },
+                new MarketRateModel { CropDisplayName = "Wheat",   AvgPrice = 670, PriceChange = 60,  PercentageChange = 9.84m,  CropId = "wheat" },
+                new MarketRateModel { CropDisplayName = "Tuver",   AvgPrice = 760, PriceChange = 50,  PercentageChange = 7.25m,  CropId = "tuver" },
+                new MarketRateModel { CropDisplayName = "Garlic",  AvgPrice = 1020, PriceChange = 60, PercentageChange = 6.32m,  CropId = "garlic" }
             };
 
             // 5. Price Fall / Top Losers (Page 13 of PDF)
             _losers = new List<MarketRateModel>
             {
-                new MarketRateModel { CropDisplayName = "Chana",          AvgPrice = 540,  PriceChange = -90, PercentageChange = -14.29m, CropId = "chana" },
-                new MarketRateModel { CropDisplayName = "Tuver",          AvgPrice = 670,  PriceChange = -80, PercentageChange = -10.67m, CropId = "tuver" },
-                new MarketRateModel { CropDisplayName = "Soyabean",       AvgPrice = 600,  PriceChange = -60, PercentageChange = -9.09m,  CropId = "soyabean" },
-                new MarketRateModel { CropDisplayName = "Wheat (Ghau)",   AvgPrice = 600,  PriceChange = -40, PercentageChange = -6.25m,  CropId = "wheat" },
-                new MarketRateModel { CropDisplayName = "Garlic (Lasan)", AvgPrice = 1010, PriceChange = -40, PercentageChange = -3.81m,  CropId = "garlic" }
+                new MarketRateModel { CropDisplayName = "Chana",    AvgPrice = 540,  PriceChange = -90, PercentageChange = -14.29m, CropId = "chana" },
+                new MarketRateModel { CropDisplayName = "Tuver",    AvgPrice = 670,  PriceChange = -80, PercentageChange = -10.67m, CropId = "tuver" },
+                new MarketRateModel { CropDisplayName = "Soyabean", AvgPrice = 600,  PriceChange = -60, PercentageChange = -9.09m,  CropId = "soyabean" },
+                new MarketRateModel { CropDisplayName = "Wheat",    AvgPrice = 600,  PriceChange = -40, PercentageChange = -6.25m,  CropId = "wheat" },
+                new MarketRateModel { CropDisplayName = "Garlic",   AvgPrice = 1010, PriceChange = -40, PercentageChange = -3.81m,  CropId = "garlic" }
             };
 
             // 6. 7-Day History for Wheat (Ghau) (Pages 10, 11 of PDF)

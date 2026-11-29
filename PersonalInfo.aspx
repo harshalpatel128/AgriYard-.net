@@ -167,11 +167,11 @@
                             ValidationGroup="ProfileGroup" />
                     </div>
                     <div>
-                        <label class="custom-form-label">User Role / Category (ભૂમિકા)</label>
+                        <label class="custom-form-label">User Role / Category</label>
                         <asp:DropDownList ID="ddlUserCategory" runat="server" CssClass="custom-input">
-                            <asp:ListItem Value="Farmer">&#127793; Farmer (ખેડૂત)</asp:ListItem>
-                            <asp:ListItem Value="Trader">&#128188; Trader (વેપારી)</asp:ListItem>
-                            <asp:ListItem Value="Shop Owner">&#127978; Shop Owner (દુકાનદાર)</asp:ListItem>
+                            <asp:ListItem Value="Farmer">&#127793; Farmer</asp:ListItem>
+                            <asp:ListItem Value="Trader">&#128188; Trader</asp:ListItem>
+                            <asp:ListItem Value="Shop Owner">&#127978; Shop Owner</asp:ListItem>
                         </asp:DropDownList>
                     </div>
                 </div>

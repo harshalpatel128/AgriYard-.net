@@ -22,7 +22,7 @@
                 <%-- User Role Badge --%>
                 <div style="margin: 8px 0 12px; display: flex; justify-content: center;">
                     <span class="profile-role-badge" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 20px; font-size: 13.5px; font-weight: 700; background-color: #e8f5e9; color: #1b5e20; border: 1.5px solid #a5d6a7; box-shadow: 0 2px 6px rgba(46, 125, 50, 0.08);">
-                        <asp:Literal ID="litRoleBadge" runat="server">&#127793; Farmer (ખેડૂત)</asp:Literal>
+                        <asp:Literal ID="litRoleBadge" runat="server">&#127793; Farmer</asp:Literal>
                     </span>
                 </div>
 

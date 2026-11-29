@@ -792,7 +792,7 @@ ORDER BY y.YardId, r.RateId;";
                 {
                     string cropName = row["CropName"].ToString();
                     string gujName = row["GujaratiName"].ToString();
-                    string fullDisplayName = string.IsNullOrEmpty(gujName) ? cropName : string.Format("{0} ({1})", cropName, gujName);
+                    string fullDisplayName = cropName;
 
                     list.Add(new MarketRateModel
                     {

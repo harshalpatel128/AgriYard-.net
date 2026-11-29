@@ -36,19 +36,19 @@ namespace AgriYard
                     litProfilePhone.Text = Server.HtmlEncode(user.MobileNumber);
                     litProfileEmail.Text = Server.HtmlEncode(user.Email);
 
-                    string roleBadge = "&#127793; Farmer (ખેડૂત)";
+                    string roleBadge = "&#127793; Farmer";
                     if (string.Equals(user.Role, "Admin", StringComparison.OrdinalIgnoreCase))
                     {
-                        roleBadge = "&#128737;&#65039; Master Admin (એડમિન)";
+                        roleBadge = "&#128737;&#65039; Master Admin";
                     }
                     else if (string.Equals(user.Role, "Trader", StringComparison.OrdinalIgnoreCase))
                     {
-                        roleBadge = "&#128188; Trader (વેપારી)";
+                        roleBadge = "&#128188; Trader";
                     }
                     else if (string.Equals(user.Role, "Shop Owner", StringComparison.OrdinalIgnoreCase) ||
                              string.Equals(user.Role, "ShopOwner", StringComparison.OrdinalIgnoreCase))
                     {
-                        roleBadge = "&#127978; Shop Owner (દુકાનદાર)";
+                        roleBadge = "&#127978; Shop Owner";
                     }
                     litRoleBadge.Text = roleBadge;
                 }

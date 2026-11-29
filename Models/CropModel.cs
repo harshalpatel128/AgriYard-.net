@@ -11,12 +11,11 @@ namespace AgriYard.Models
         public string CropId { get; set; }          // e.g. "wheat", "cotton", "garlic"
         public string CropName { get; set; }        // e.g. "Wheat"
         public string GujaratiName { get; set; }    // e.g. "Ghau"
-        public string FullDisplayName               // e.g. "Wheat (Ghau)"
+        public string FullDisplayName               // e.g. "Wheat"
         {
             get
             {
-                if (string.IsNullOrEmpty(GujaratiName)) return CropName;
-                return string.Format("{0} ({1})", CropName, GujaratiName);
+                return CropName;
             }
         }
         public string Category { get; set; }        // Grains, Oilseeds, Pulses, Cash Crop, Spices

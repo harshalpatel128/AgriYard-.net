@@ -22,7 +22,7 @@
                     </svg>
                 </span>
                 <h1 style="font-size: 26px; font-weight: 800; color: #1b5e20;">
-                    <asp:Literal ID="litCropTitle" runat="server">Wheat (Ghau)</asp:Literal>
+                    <asp:Literal ID="litCropTitle" runat="server">Wheat</asp:Literal>
                 </h1>
             </div>
             <div style="font-size: 13.5px; color: #687968;">

@@ -47,7 +47,7 @@ namespace AgriYard
                     {
                         if (ddlUserCategory.Items.FindByValue("Admin") == null)
                         {
-                            ddlUserCategory.Items.Insert(0, new ListItem("🛡️ Master Admin (એડમિન)", "Admin"));
+                            ddlUserCategory.Items.Insert(0, new ListItem("🛡️ Master Admin", "Admin"));
                         }
                     }
 

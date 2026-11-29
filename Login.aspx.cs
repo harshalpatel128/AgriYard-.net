@@ -22,6 +22,13 @@ namespace AgriYard
         {
             if (!IsPostBack)
             {
+                if (Request.QueryString["logout"] == "true")
+                {
+                    Session.Clear();
+                    Session.Abandon();
+                    pnlDemoMessage.Visible = true;
+                    litDemoMessage.Text = "You have been logged out successfully.";
+                }
                 txtEmail.Focus();
             }
         }

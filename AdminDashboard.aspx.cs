@@ -53,6 +53,10 @@ namespace AgriYard
         protected DropDownList ddlFilterShopsYard;
         protected Panel pnlShopAdminFeedback;
         protected Literal litShopAdminFeedback;
+        protected Button btnToggleAddShopForm;
+        protected Panel pnlAddShopForm;
+        protected Button btnCancelAddShop;
+        protected LinkButton btnCloseAddShop;
         protected DropDownList ddlNewShopYard;
         protected TextBox txtNewShopNum;
         protected TextBox txtNewShopName;
@@ -61,6 +65,19 @@ namespace AgriYard
         protected Button btnAddShop;
         protected Literal litShopsCount;
         protected Repeater rptAdminShops;
+
+        // Edit shop controls
+        protected Panel pnlEditShopForm;
+        protected HiddenField hfEditShopId;
+        protected DropDownList ddlEditShopYard;
+        protected TextBox txtEditShopNum;
+        protected TextBox txtEditShopName;
+        protected TextBox txtEditShopOwner;
+        protected TextBox txtEditShopPhone;
+        protected DropDownList ddlEditShopStatus;
+        protected Button btnUpdateShop;
+        protected Button btnCancelEditShop;
+        protected LinkButton btnCloseEditShop;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -120,24 +137,30 @@ namespace AgriYard
                 ddlSelectCrop.SelectedValue = prevCrop;
             }
 
-            // New Shop Yard
+            // New Shop Yard & Edit Shop Yard
             ddlNewShopYard.Items.Clear();
+            ddlEditShopYard.Items.Clear();
             foreach (var y in yards)
             {
                 ddlNewShopYard.Items.Add(new ListItem(y.YardName, y.YardName));
+                ddlEditShopYard.Items.Add(new ListItem(y.YardName, y.YardName));
             }
 
-            // Shop Filter by Yard
+            // Shop Filter by Yard (Listing individual yards first, then All Yards)
             string prevShopFilter = ddlFilterShopsYard.SelectedValue;
             ddlFilterShopsYard.Items.Clear();
-            ddlFilterShopsYard.Items.Add(new ListItem("All Marketing Yards", "all"));
             foreach (var y in yards)
             {
                 ddlFilterShopsYard.Items.Add(new ListItem(y.YardName, y.YardId));
             }
+            ddlFilterShopsYard.Items.Add(new ListItem("All Marketing Yards", "all"));
             if (!string.IsNullOrEmpty(prevShopFilter) && ddlFilterShopsYard.Items.FindByValue(prevShopFilter) != null)
             {
                 ddlFilterShopsYard.SelectedValue = prevShopFilter;
+            }
+            else if (ddlFilterShopsYard.Items.Count > 0)
+            {
+                ddlFilterShopsYard.SelectedIndex = 0;
             }
         }
 
@@ -332,18 +355,51 @@ namespace AgriYard
 
             if (!string.IsNullOrEmpty(selectedYard) && !selectedYard.Equals("all", StringComparison.OrdinalIgnoreCase))
             {
-                allShops = allShops.Where(s => s.AssociatedYard.IndexOf(selectedYard, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                              (ddlFilterShopsYard.SelectedItem != null && s.AssociatedYard.IndexOf(ddlFilterShopsYard.SelectedItem.Text, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
+                string yardText = ddlFilterShopsYard.SelectedItem != null ? ddlFilterShopsYard.SelectedItem.Text : "";
+                allShops = allShops.Where(s =>
+                    s.AssociatedYard.IndexOf(selectedYard, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    (!string.IsNullOrEmpty(yardText) && s.AssociatedYard.IndexOf(yardText, StringComparison.OrdinalIgnoreCase) >= 0)
+                ).ToList();
             }
+
+            // Clean numerical sort by ShopNumber
+            allShops = allShops.OrderBy(s =>
+            {
+                int n;
+                return int.TryParse(s.ShopNumber, out n) ? n : 9999;
+            }).ThenBy(s => s.ShopName).ToList();
 
             litShopsCount.Text = allShops.Count.ToString();
             rptAdminShops.DataSource = allShops;
             rptAdminShops.DataBind();
+
+            // Auto-sync Add Shop Yard dropdown
+            if (ddlFilterShopsYard.SelectedItem != null && !ddlFilterShopsYard.SelectedValue.Equals("all", StringComparison.OrdinalIgnoreCase))
+            {
+                var match = ddlNewShopYard.Items.FindByText(ddlFilterShopsYard.SelectedItem.Text);
+                if (match != null) ddlNewShopYard.SelectedValue = match.Value;
+            }
         }
 
         protected void ddlFilterShopsYard_SelectedIndexChanged(object sender, EventArgs e)
         {
+            pnlShopAdminFeedback.Visible = false;
+            pnlEditShopForm.Visible = false;
             BindAdminShops();
+        }
+
+        protected void btnToggleAddShopForm_Click(object sender, EventArgs e)
+        {
+            pnlAddShopForm.Visible = !pnlAddShopForm.Visible;
+            if (pnlAddShopForm.Visible)
+            {
+                pnlEditShopForm.Visible = false;
+                if (ddlFilterShopsYard.SelectedItem != null && !ddlFilterShopsYard.SelectedValue.Equals("all", StringComparison.OrdinalIgnoreCase))
+                {
+                    var match = ddlNewShopYard.Items.FindByText(ddlFilterShopsYard.SelectedItem.Text);
+                    if (match != null) ddlNewShopYard.SelectedValue = match.Value;
+                }
+            }
         }
 
         protected void btnAddShop_Click(object sender, EventArgs e)
@@ -368,6 +424,7 @@ namespace AgriYard
             txtNewShopName.Text = "";
             txtNewShopOwner.Text = "";
             txtNewShopPhone.Text = "";
+            pnlAddShopForm.Visible = false;
 
             pnlShopAdminFeedback.Visible = true;
             litShopAdminFeedback.Text = string.Format("&#10003; Merchant Shop <strong>{0}</strong> added to <strong>{1}</strong> successfully!", shopName, yard);
@@ -375,10 +432,76 @@ namespace AgriYard
             BindAdminShops();
         }
 
+        protected void btnCancelEditShop_Click(object sender, EventArgs e)
+        {
+            pnlEditShopForm.Visible = false;
+        }
+
+        protected void btnUpdateShop_Click(object sender, EventArgs e)
+        {
+            int shopId;
+            if (!int.TryParse(hfEditShopId.Value, out shopId))
+            {
+                pnlShopAdminFeedback.Visible = true;
+                litShopAdminFeedback.Text = "Invalid shop identifier for update.";
+                return;
+            }
+
+            string shopNum = txtEditShopNum.Text.Trim();
+            string shopName = txtEditShopName.Text.Trim();
+            string owner = txtEditShopOwner.Text.Trim();
+            string phone = txtEditShopPhone.Text.Trim();
+            string yard = ddlEditShopYard.SelectedItem != null ? ddlEditShopYard.SelectedItem.Text : "Rajkot Marketing Yard";
+            string status = ddlEditShopStatus.SelectedValue;
+
+            if (string.IsNullOrEmpty(shopName) || string.IsNullOrEmpty(phone))
+            {
+                pnlShopAdminFeedback.Visible = true;
+                litShopAdminFeedback.Text = "Please enter both Shop Name and Mobile Phone for the update.";
+                return;
+            }
+
+            var updatedShop = new ShopModel(shopId, shopName, phone, yard, owner, shopNum)
+            {
+                Status = status,
+                IsTrusted = status == "Active"
+            };
+
+            SampleData.UpdateShop(updatedShop);
+
+            pnlEditShopForm.Visible = false;
+            pnlShopAdminFeedback.Visible = true;
+            litShopAdminFeedback.Text = string.Format("&#10003; Shop #{0} <strong>{1}</strong> in <strong>{2}</strong> updated successfully!", shopNum, shopName, yard);
+
+            BindAdminShops();
+        }
+
         protected void rptAdminShops_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             int shopId = Convert.ToInt32(e.CommandArgument);
-            if (e.CommandName == "DeleteShop")
+            if (e.CommandName == "EditShop")
+            {
+                var shop = SampleData.GetShopById(shopId);
+                if (shop != null)
+                {
+                    hfEditShopId.Value = shop.ShopId.ToString();
+                    txtEditShopNum.Text = shop.ShopNumber;
+                    txtEditShopName.Text = shop.ShopName;
+                    txtEditShopOwner.Text = shop.OwnerName;
+                    txtEditShopPhone.Text = shop.ContactNumber;
+
+                    var yardItem = ddlEditShopYard.Items.FindByText(shop.AssociatedYard);
+                    if (yardItem != null) ddlEditShopYard.SelectedValue = yardItem.Value;
+
+                    var statusItem = ddlEditShopStatus.Items.FindByValue(shop.Status);
+                    if (statusItem != null) ddlEditShopStatus.SelectedValue = statusItem.Value;
+
+                    pnlEditShopForm.Visible = true;
+                    pnlAddShopForm.Visible = false;
+                    pnlShopAdminFeedback.Visible = false;
+                }
+            }
+            else if (e.CommandName == "DeleteShop")
             {
                 SampleData.DeleteShop(shopId);
                 pnlShopAdminFeedback.Visible = true;

@@ -338,26 +338,89 @@
 
     <%-- Section 3: Yard Shop Management Card --%>
     <div class="admin-form-card" style="margin-top: 28px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
             <div>
-                <h3 class="admin-section-heading" style="margin-bottom: 4px;">Manage Marketing Yard Shops</h3>
-                <p style="font-size: 13.5px; color: #607560; margin: 0;">Add, manage, and toggle merchant shops for all marketing yards</p>
+                <h3 class="admin-section-heading" style="margin-bottom: 4px;">APMC Marketing Yard Shops Management</h3>
+                <p style="font-size: 13.5px; color: #607560; margin: 0;">Select a marketing yard below to view, add, or edit its shops</p>
+            </div>
+            <div>
+                <asp:Button ID="btnToggleAddShopForm" runat="server" Text="+ Add New Shop" CssClass="btn btn-primary" OnClick="btnToggleAddShopForm_Click" Style="padding: 9px 18px; font-weight: 600; border-radius: 8px;" />
+            </div>
+        </div>
+
+        <%-- Yard Selector Box (પહેલા યાર્ડ સિલેક્ટ કરવાનો વિકલ્પ) --%>
+        <div style="background: linear-gradient(135deg, #f4fbf4 0%, #e8f5e9 100%); border: 1.5px solid #a5d6a7; border-radius: 12px; padding: 18px 22px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 44px; height: 44px; border-radius: 10px; background: #2e7d32; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0; box-shadow: 0 2px 6px rgba(46,125,50,0.3);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+                <div>
+                    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #2e7d32;">Step 1: Select APMC Yard / માર્કેટ યાર્ડ પસંદ કરો</div>
+                    <div style="font-size: 14.5px; font-weight: 600; color: #1b5e20;">Choose a yard to view &amp; manage its registered shops:</div>
+                </div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px;">
-                <label class="form-label" style="margin: 0; white-space: nowrap; font-weight: 700; color: #1b5e20;">Filter by Yard:</label>
-                <asp:DropDownList ID="ddlFilterShopsYard" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlFilterShopsYard_SelectedIndexChanged" Style="width: 220px; height: 40px;">
+                <asp:DropDownList ID="ddlFilterShopsYard" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlFilterShopsYard_SelectedIndexChanged" Style="width: 270px; height: 44px; font-weight: 700; font-size: 14px; border: 2px solid #2e7d32; border-radius: 8px; background-color: #ffffff; color: #1b5e20;">
                 </asp:DropDownList>
             </div>
         </div>
 
-        <asp:Panel ID="pnlShopAdminFeedback" runat="server" Visible="false" CssClass="demo-success-banner" Style="margin-bottom: 16px;">
+        <asp:Panel ID="pnlShopAdminFeedback" runat="server" Visible="false" CssClass="demo-success-banner" Style="margin-bottom: 18px;">
             <asp:Literal ID="litShopAdminFeedback" runat="server" />
         </asp:Panel>
 
-        <%-- Add New Shop Form --%>
-        <div style="background-color: #f7faf7; border: 1px solid #dbe6db; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-            <h4 style="font-size: 15px; font-weight: 700; color: #1b5e20; margin-bottom: 14px;">+ Register New APMC Merchant Shop</h4>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px;">
+        <%-- Edit / Change Shop Panel (Visible when user clicks 'Edit / બદલો' on any shop) --%>
+        <asp:Panel ID="pnlEditShopForm" runat="server" Visible="false" Style="background: #fffdf5; border: 2px solid #fbc02d; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(251, 192, 45, 0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="background: #fbc02d; color: #5d4037; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 12px;">EDIT MODE</span>
+                    <h4 style="font-size: 16px; font-weight: 700; color: #5d4037; margin: 0;">✏️ Edit Shop Details / દુકાનની વિગતોમાં ફેરફાર કરો</h4>
+                </div>
+                <asp:LinkButton ID="btnCloseEditShop" runat="server" OnClick="btnCancelEditShop_Click" Style="color: #8d6e63; font-size: 18px; text-decoration: none; font-weight: bold;">✕</asp:LinkButton>
+            </div>
+            <asp:HiddenField ID="hfEditShopId" runat="server" />
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">APMC Yard</label>
+                    <asp:DropDownList ID="ddlEditShopYard" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;"></asp:DropDownList>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Shop Number</label>
+                    <asp:TextBox ID="txtEditShopNum" runat="server" CssClass="form-control" placeholder="e.g. 13" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Shop / Firm Name</label>
+                    <asp:TextBox ID="txtEditShopName" runat="server" CssClass="form-control" placeholder="e.g. Ramdev Trading" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Owner Name</label>
+                    <asp:TextBox ID="txtEditShopOwner" runat="server" CssClass="form-control" placeholder="e.g. Rameshbhai Patel" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Contact Phone</label>
+                    <asp:TextBox ID="txtEditShopPhone" runat="server" CssClass="form-control" placeholder="e.g. +91 82389 30700" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Status</label>
+                    <asp:DropDownList ID="ddlEditShopStatus" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;">
+                        <asp:ListItem Value="Active">Active</asp:ListItem>
+                        <asp:ListItem Value="Suspended">Suspended</asp:ListItem>
+                    </asp:DropDownList>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <asp:Button ID="btnCancelEditShop" runat="server" Text="Cancel / રદ કરો" CssClass="btn btn-outline" OnClick="btnCancelEditShop_Click" Style="padding: 9px 20px; font-weight: 600; border-radius: 8px;" />
+                <asp:Button ID="btnUpdateShop" runat="server" Text="💾 Save Changes / અપડેટ કરો" CssClass="btn btn-primary" OnClick="btnUpdateShop_Click" Style="padding: 9px 22px; font-weight: 600; border-radius: 8px; background: #e65100; border-color: #e65100;" />
+            </div>
+        </asp:Panel>
+
+        <%-- Add New Shop Form Panel --%>
+        <asp:Panel ID="pnlAddShopForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1.5px solid #c8e6c9; border-radius: 12px; padding: 22px; margin-bottom: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h4 style="font-size: 15px; font-weight: 700; color: #1b5e20; margin: 0;">+ Register New APMC Merchant Shop</h4>
+                <asp:LinkButton ID="btnCloseAddShop" runat="server" OnClick="btnToggleAddShopForm_Click" Style="color: #607560; font-size: 16px; text-decoration: none;">✕</asp:LinkButton>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 16px;">
                 <div class="form-group" style="margin-bottom: 0;">
                     <asp:Label ID="lblNewShopYard" runat="server" CssClass="form-label" Style="font-weight: 600; font-size: 13px;">Assign to Yard</asp:Label>
                     <asp:DropDownList ID="ddlNewShopYard" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px;">
@@ -365,7 +428,7 @@
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                     <asp:Label ID="lblNewShopNum" runat="server" CssClass="form-label" Style="font-weight: 600; font-size: 13px;">Shop Number</asp:Label>
-                    <asp:TextBox ID="txtNewShopNum" runat="server" CssClass="form-control" placeholder="e.g. 108" Style="height: 42px; border-radius: 8px;" />
+                    <asp:TextBox ID="txtNewShopNum" runat="server" CssClass="form-control" placeholder="e.g. 23" Style="height: 42px; border-radius: 8px;" />
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                     <asp:Label ID="lblNewShopName" runat="server" CssClass="form-label" Style="font-weight: 600; font-size: 13px;">Shop / Firm Name</asp:Label>
@@ -381,10 +444,11 @@
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: flex-end;">
-                <asp:Button ID="btnAddShop" runat="server" Text="+ Add Shop to Yard" CssClass="btn btn-primary" OnClick="btnAddShop_Click" Style="padding: 10px 22px; font-weight: 600; border-radius: 8px;" />
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <asp:Button ID="btnCancelAddShop" runat="server" Text="Cancel" CssClass="btn btn-outline" OnClick="btnToggleAddShopForm_Click" Style="padding: 9px 18px; font-weight: 600; border-radius: 8px;" />
+                <asp:Button ID="btnAddShop" runat="server" Text="+ Save & Add Shop" CssClass="btn btn-primary" OnClick="btnAddShop_Click" Style="padding: 9px 22px; font-weight: 600; border-radius: 8px;" />
             </div>
-        </div>
+        </asp:Panel>
 
         <%-- Existing Yard Shops List --%>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -420,6 +484,10 @@
                                     </span>
                                 </td>
                                 <td style="padding: 14px 18px; text-align: right; white-space: nowrap;">
+                                    <asp:LinkButton ID="btnEditShop" runat="server" CommandName="EditShop" CommandArgument='<%# Eval("ShopId") %>' CssClass="btn-table-action" Style="margin-right: 6px; padding: 5px 12px; font-size: 12px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; background: #fff8e1; color: #e65100; border: 1px solid #ffe082;">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                        Edit / બદલો
+                                    </asp:LinkButton>
                                     <asp:LinkButton ID="btnToggleShop" runat="server" CommandName="ToggleStatus" CommandArgument='<%# Eval("ShopId") %>' CssClass="btn-table-action" Style="margin-right: 6px; padding: 5px 12px; font-size: 12px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9;">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                         Toggle

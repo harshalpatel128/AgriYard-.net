@@ -312,42 +312,95 @@
 
         <%-- 3. TAB CONTENT: SHOPS --%>
         <asp:Panel ID="pnlShopsTab" runat="server" Visible="false">
-            <div class="admin-top-action-bar">
-                <asp:Button 
-                    ID="btnToggleAddShop" 
-                    runat="server" 
-                    Text="+ Add New Shop" 
-                    CssClass="btn btn-primary" 
-                    OnClick="btnToggleAddShop_Click" />
+            <%-- Step 1: Select Yard First --%>
+            <div style="background: linear-gradient(135deg, #f4fbf4 0%, #e8f5e9 100%); border: 1.5px solid #a5d6a7; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 40px; height: 40px; border-radius: 8px; background: #2e7d32; display: flex; align-items: center; justify-content: center; color: white;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: #2e7d32;">Step 1: Select APMC Yard / યાર્ડ પસંદ કરો</div>
+                        <div style="font-size: 14px; font-weight: 600; color: #1b5e20;">Choose a marketing yard to view &amp; manage shops:</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <asp:DropDownList ID="ddlManageShopsYardFilter" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlManageShopsYardFilter_SelectedIndexChanged" Style="width: 250px; height: 42px; font-weight: 700; border: 2px solid #2e7d32; border-radius: 8px; color: #1b5e20;">
+                    </asp:DropDownList>
+                    <asp:Button ID="btnToggleAddShop" runat="server" Text="+ Add Shop" CssClass="btn btn-primary" OnClick="btnToggleAddShop_Click" Style="height: 42px; padding: 0 18px;" />
+                </div>
             </div>
 
-            <%-- Expandable Add Shop Form --%>
-            <asp:Panel ID="pnlAddShopForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1px solid #dbe6db; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-                <h4 style="font-size: 16px; font-weight: 700; color: #1b5e20; margin-bottom: 14px;">Add New Commission Shop</h4>
-                <div class="admin-fields-row">
+            <%-- Edit Shop Panel --%>
+            <asp:Panel ID="pnlEditManageShopForm" runat="server" Visible="false" Style="background: #fffdf5; border: 2px solid #fbc02d; border-radius: 12px; padding: 20px; margin-bottom: 22px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                    <h4 style="font-size: 15px; font-weight: 700; color: #5d4037; margin: 0;">✏️ Edit Shop Details / દુકાનની વિગતોમાં ફેરફાર કરો</h4>
+                    <asp:LinkButton ID="btnCloseEditManageShop" runat="server" OnClick="btnCancelEditManageShop_Click" Style="color: #8d6e63; font-size: 16px; text-decoration: none;">✕</asp:LinkButton>
+                </div>
+                <asp:HiddenField ID="hfManageEditShopId" runat="server" />
+                <div class="admin-fields-row" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
                     <div class="form-group">
-                        <label class="form-label">Shop Name</label>
+                        <label class="form-label" style="color: #5d4037;">APMC Yard</label>
+                        <asp:DropDownList ID="ddlManageEditShopYard" runat="server" CssClass="form-control" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="color: #5d4037;">Shop Number</label>
+                        <asp:TextBox ID="txtManageEditShopNum" runat="server" CssClass="form-control" placeholder="e.g. 13" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="color: #5d4037;">Shop / Firm Name</label>
+                        <asp:TextBox ID="txtManageEditShopName" runat="server" CssClass="form-control" placeholder="e.g. Ramdev Trading" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="color: #5d4037;">Owner Name</label>
+                        <asp:TextBox ID="txtManageEditShopOwner" runat="server" CssClass="form-control" placeholder="e.g. Rameshbhai Patel" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="color: #5d4037;">Contact Phone</label>
+                        <asp:TextBox ID="txtManageEditShopPhone" runat="server" CssClass="form-control" placeholder="e.g. +91 82389 30700" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="color: #5d4037;">Status</label>
+                        <asp:DropDownList ID="ddlManageEditShopStatus" runat="server" CssClass="form-control">
+                            <asp:ListItem Value="Active">Active</asp:ListItem>
+                            <asp:ListItem Value="Suspended">Suspended</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 14px; justify-content: flex-end;">
+                    <asp:Button ID="btnCancelEditManageShop" runat="server" Text="Cancel" CssClass="btn btn-outline" OnClick="btnCancelEditManageShop_Click" />
+                    <asp:Button ID="btnUpdateManageShop" runat="server" Text="Save Changes" CssClass="btn btn-primary" OnClick="btnUpdateManageShop_Click" Style="background: #e65100; border-color: #e65100;" />
+                </div>
+            </asp:Panel>
+
+            <%-- Expandable Add Shop Form --%>
+            <asp:Panel ID="pnlAddShopForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1.5px solid #c8e6c9; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                <h4 style="font-size: 16px; font-weight: 700; color: #1b5e20; margin-bottom: 14px;">+ Register New Commission Shop</h4>
+                <div class="admin-fields-row" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
+                    <div class="form-group">
+                        <label class="form-label">Associated Yard</label>
+                        <asp:DropDownList ID="ddlNewShopYard" runat="server" CssClass="form-control">
+                        </asp:DropDownList>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Shop Number</label>
+                        <asp:TextBox ID="txtNewShopNum" runat="server" CssClass="form-control" placeholder="e.g. 23" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Shop / Firm Name</label>
                         <asp:TextBox ID="txtNewShopName" runat="server" CssClass="form-control" placeholder="e.g. Kisan Traders" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Owner Name</label>
+                        <asp:TextBox ID="txtNewShopOwner" runat="server" CssClass="form-control" placeholder="e.g. Rameshbhai Patel" />
                     </div>
                     <div class="form-group">
                         <label class="form-label">Contact Number</label>
                         <asp:TextBox ID="txtNewShopPhone" runat="server" CssClass="form-control" placeholder="+91 98765 00000" />
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Associated Yard</label>
-                        <asp:DropDownList ID="ddlNewShopYard" runat="server" CssClass="form-control">
-                            <asp:ListItem Value="Rajkot Marketing Yard">Rajkot Marketing Yard</asp:ListItem>
-                            <asp:ListItem Value="Junagadh Marketing Yard">Junagadh Marketing Yard</asp:ListItem>
-                            <asp:ListItem Value="Gondal Marketing Yard">Gondal Marketing Yard</asp:ListItem>
-                            <asp:ListItem Value="Mendarda Marketing Yard">Mendarda Marketing Yard</asp:ListItem>
-                            <asp:ListItem Value="Jetpur Marketing Yard">Jetpur Marketing Yard</asp:ListItem>
-                            <asp:ListItem Value="Morbi Marketing Yard">Morbi Marketing Yard</asp:ListItem>
-                        </asp:DropDownList>
-                    </div>
                 </div>
-                <div style="display: flex; gap: 12px; margin-top: 12px;">
-                    <asp:Button ID="btnSaveNewShop" runat="server" Text="Save Shop" CssClass="btn btn-primary" OnClick="btnSaveNewShop_Click" />
+                <div style="display: flex; gap: 12px; margin-top: 14px; justify-content: flex-end;">
                     <asp:Button ID="btnCancelNewShop" runat="server" Text="Cancel" CssClass="btn btn-outline" OnClick="btnCancelNewShop_Click" />
+                    <asp:Button ID="btnSaveNewShop" runat="server" Text="+ Save Shop" CssClass="btn btn-primary" OnClick="btnSaveNewShop_Click" />
                 </div>
             </asp:Panel>
 
@@ -362,11 +415,25 @@
                                 </svg>
                             </div>
                             <div>
-                                <h4 class="admin-item-name"><%# Eval("ShopName") %></h4>
-                                <p class="admin-item-meta"><%# Eval("AssociatedYard") %> &bull; Phone: <%# Eval("ContactNumber") %></p>
+                                <h4 class="admin-item-name">
+                                    <span style="display: inline-block; background: #e8f5e9; color: #2e7d32; font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 12px; margin-right: 6px;">#<%# Eval("ShopNumber") %></span>
+                                    <%# Eval("ShopName") %>
+                                </h4>
+                                <p class="admin-item-meta"><%# Eval("AssociatedYard") %> &bull; Owner: <strong><%# Eval("OwnerName") %></strong> &bull; Phone: <%# Eval("ContactNumber") %></p>
                             </div>
                         </div>
                         <div class="admin-item-actions">
+                            <asp:LinkButton 
+                                ID="btnEditShop" 
+                                runat="server" 
+                                CommandName="EditShop" 
+                                CommandArgument='<%# Eval("ShopId") %>' 
+                                CssClass="btn-table-action" 
+                                Style="padding: 5px 12px; font-size: 12px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; background: #fff8e1; color: #e65100; border: 1px solid #ffe082;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                Edit
+                            </asp:LinkButton>
+
                             <asp:LinkButton 
                                 ID="btnToggleShop" 
                                 runat="server" 

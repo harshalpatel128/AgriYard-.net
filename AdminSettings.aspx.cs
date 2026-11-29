@@ -83,7 +83,9 @@ namespace AgriYard
 
         protected void btnLogoutAdmin_Click(object sender, EventArgs e)
         {
-            Response.Redirect("~/Login.aspx");
+            Session.Clear();
+            Session.Abandon();
+            Response.Redirect("~/Login.aspx?logout=true");
         }
     }
 }

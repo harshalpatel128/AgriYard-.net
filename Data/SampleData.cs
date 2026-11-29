@@ -699,6 +699,17 @@ _shops = new List<ShopModel>
             }
         }
 
+        public static ShopModel GetShopById(int shopId)
+        {
+            var dbShop = DbHelper.GetShopById(shopId);
+            if (dbShop != null) return dbShop;
+
+            lock (_lock)
+            {
+                return _shops.FirstOrDefault(s => s.ShopId == shopId);
+            }
+        }
+
         public static void AddShop(ShopModel shop)
         {
             DbHelper.AddShop(shop);
@@ -706,6 +717,25 @@ _shops = new List<ShopModel>
             {
                 shop.ShopId = _shops.Count > 0 ? _shops.Max(s => s.ShopId) + 1 : 1;
                 _shops.Add(shop);
+            }
+        }
+
+        public static void UpdateShop(ShopModel shop)
+        {
+            DbHelper.UpdateShop(shop);
+            lock (_lock)
+            {
+                var existing = _shops.FirstOrDefault(s => s.ShopId == shop.ShopId);
+                if (existing != null)
+                {
+                    existing.ShopNumber = shop.ShopNumber;
+                    existing.ShopName = shop.ShopName;
+                    existing.OwnerName = shop.OwnerName;
+                    existing.ContactNumber = shop.ContactNumber;
+                    existing.AssociatedYard = shop.AssociatedYard;
+                    existing.Status = shop.Status;
+                    existing.IsTrusted = shop.Status == "Active";
+                }
             }
         }
 

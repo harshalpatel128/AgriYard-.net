@@ -51,14 +51,30 @@ namespace AgriYard
         protected Repeater rptCropsList;
 
         // Shops controls
+        protected DropDownList ddlManageShopsYardFilter;
         protected Button btnToggleAddShop;
         protected Panel pnlAddShopForm;
-        protected TextBox txtNewShopName;
-        protected TextBox txtNewShopPhone;
         protected DropDownList ddlNewShopYard;
+        protected TextBox txtNewShopNum;
+        protected TextBox txtNewShopName;
+        protected TextBox txtNewShopOwner;
+        protected TextBox txtNewShopPhone;
         protected Button btnSaveNewShop;
         protected Button btnCancelNewShop;
         protected Repeater rptAdminShopsList;
+
+        // Edit shop controls
+        protected Panel pnlEditManageShopForm;
+        protected LinkButton btnCloseEditManageShop;
+        protected HiddenField hfManageEditShopId;
+        protected DropDownList ddlManageEditShopYard;
+        protected TextBox txtManageEditShopNum;
+        protected TextBox txtManageEditShopName;
+        protected TextBox txtManageEditShopOwner;
+        protected TextBox txtManageEditShopPhone;
+        protected DropDownList ddlManageEditShopStatus;
+        protected Button btnCancelEditManageShop;
+        protected Button btnUpdateManageShop;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -85,7 +101,50 @@ namespace AgriYard
 
         private void BindShops()
         {
-            rptAdminShopsList.DataSource = SampleData.GetAllShops();
+            var yards = SampleData.GetAllYards();
+
+            // Populate yard dropdowns if empty
+            if (ddlManageShopsYardFilter.Items.Count == 0)
+            {
+                foreach (var y in yards)
+                {
+                    ddlManageShopsYardFilter.Items.Add(new ListItem(y.YardName, y.YardId));
+                }
+                ddlManageShopsYardFilter.Items.Add(new ListItem("All Marketing Yards", "all"));
+                if (ddlManageShopsYardFilter.Items.Count > 0)
+                {
+                    ddlManageShopsYardFilter.SelectedIndex = 0;
+                }
+            }
+
+            if (ddlNewShopYard.Items.Count == 0)
+            {
+                foreach (var y in yards)
+                {
+                    ddlNewShopYard.Items.Add(new ListItem(y.YardName, y.YardName));
+                    ddlManageEditShopYard.Items.Add(new ListItem(y.YardName, y.YardName));
+                }
+            }
+
+            string selectedYard = ddlManageShopsYardFilter.SelectedValue;
+            var allShops = SampleData.GetAllShops();
+
+            if (!string.IsNullOrEmpty(selectedYard) && !selectedYard.Equals("all", StringComparison.OrdinalIgnoreCase))
+            {
+                string yardText = ddlManageShopsYardFilter.SelectedItem != null ? ddlManageShopsYardFilter.SelectedItem.Text : "";
+                allShops = allShops.Where(s =>
+                    s.AssociatedYard.IndexOf(selectedYard, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    (!string.IsNullOrEmpty(yardText) && s.AssociatedYard.IndexOf(yardText, StringComparison.OrdinalIgnoreCase) >= 0)
+                ).ToList();
+            }
+
+            allShops = allShops.OrderBy(s =>
+            {
+                int n;
+                return int.TryParse(s.ShopNumber, out n) ? n : 9999;
+            }).ThenBy(s => s.ShopName).ToList();
+
+            rptAdminShopsList.DataSource = allShops;
             rptAdminShopsList.DataBind();
         }
 
@@ -319,9 +378,25 @@ namespace AgriYard
         }
 
         // --- SHOPS ACTIONS ---
+        protected void ddlManageShopsYardFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            pnlEditManageShopForm.Visible = false;
+            pnlManageNotice.Visible = false;
+            BindShops();
+        }
+
         protected void btnToggleAddShop_Click(object sender, EventArgs e)
         {
             pnlAddShopForm.Visible = !pnlAddShopForm.Visible;
+            if (pnlAddShopForm.Visible)
+            {
+                pnlEditManageShopForm.Visible = false;
+                if (ddlManageShopsYardFilter.SelectedItem != null && !ddlManageShopsYardFilter.SelectedValue.Equals("all", StringComparison.OrdinalIgnoreCase))
+                {
+                    var match = ddlNewShopYard.Items.FindByText(ddlManageShopsYardFilter.SelectedItem.Text);
+                    if (match != null) ddlNewShopYard.SelectedValue = match.Value;
+                }
+            }
         }
 
         protected void btnCancelNewShop_Click(object sender, EventArgs e)
@@ -332,40 +407,114 @@ namespace AgriYard
         protected void btnSaveNewShop_Click(object sender, EventArgs e)
         {
             string shopName = txtNewShopName.Text.Trim();
-            if (!string.IsNullOrEmpty(shopName))
+            string phone = txtNewShopPhone.Text.Trim();
+            string shopNum = txtNewShopNum.Text.Trim();
+            string owner = txtNewShopOwner.Text.Trim();
+            string yard = ddlNewShopYard.SelectedItem != null ? ddlNewShopYard.SelectedItem.Text : "Rajkot Marketing Yard";
+
+            if (string.IsNullOrEmpty(shopName) || string.IsNullOrEmpty(phone))
             {
-                string phone = txtNewShopPhone.Text.Trim();
-                string yard = ddlNewShopYard.SelectedValue;
-
-                ShopModel newShop = new ShopModel(0, shopName, phone, yard, "Active");
-                SampleData.AddShop(newShop);
-
-                pnlAddShopForm.Visible = false;
-                txtNewShopName.Text = string.Empty;
-                txtNewShopPhone.Text = string.Empty;
                 pnlManageNotice.Visible = true;
-                litManageNotice.Text = string.Format("&#10003; Demo: Commission shop '{0}' added to Trusted Shop Directory in-memory!", Server.HtmlEncode(shopName));
-
-                BindShops();
+                litManageNotice.Text = "Please enter both Shop Name and Contact Number.";
+                return;
             }
+
+            ShopModel newShop = new ShopModel(0, shopName, phone, yard, owner, shopNum);
+            SampleData.AddShop(newShop);
+
+            pnlAddShopForm.Visible = false;
+            txtNewShopNum.Text = string.Empty;
+            txtNewShopName.Text = string.Empty;
+            txtNewShopOwner.Text = string.Empty;
+            txtNewShopPhone.Text = string.Empty;
+            pnlManageNotice.Visible = true;
+            litManageNotice.Text = string.Format("&#10003; Commission shop '{0}' added to {1} successfully!", Server.HtmlEncode(shopName), yard);
+
+            BindShops();
+        }
+
+        protected void btnCancelEditManageShop_Click(object sender, EventArgs e)
+        {
+            pnlEditManageShopForm.Visible = false;
+        }
+
+        protected void btnUpdateManageShop_Click(object sender, EventArgs e)
+        {
+            int shopId;
+            if (!int.TryParse(hfManageEditShopId.Value, out shopId))
+            {
+                pnlManageNotice.Visible = true;
+                litManageNotice.Text = "Invalid shop identifier for edit.";
+                return;
+            }
+
+            string shopNum = txtManageEditShopNum.Text.Trim();
+            string shopName = txtManageEditShopName.Text.Trim();
+            string owner = txtManageEditShopOwner.Text.Trim();
+            string phone = txtManageEditShopPhone.Text.Trim();
+            string yard = ddlManageEditShopYard.SelectedItem != null ? ddlManageEditShopYard.SelectedItem.Text : "Rajkot Marketing Yard";
+            string status = ddlManageEditShopStatus.SelectedValue;
+
+            if (string.IsNullOrEmpty(shopName) || string.IsNullOrEmpty(phone))
+            {
+                pnlManageNotice.Visible = true;
+                litManageNotice.Text = "Please enter both Shop Name and Contact Number.";
+                return;
+            }
+
+            var updatedShop = new ShopModel(shopId, shopName, phone, yard, owner, shopNum)
+            {
+                Status = status,
+                IsTrusted = status == "Active"
+            };
+
+            SampleData.UpdateShop(updatedShop);
+
+            pnlEditManageShopForm.Visible = false;
+            pnlManageNotice.Visible = true;
+            litManageNotice.Text = string.Format("&#10003; Shop #{0} '{1}' in {2} updated successfully!", shopNum, Server.HtmlEncode(shopName), yard);
+
+            BindShops();
         }
 
         protected void rptAdminShopsList_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             int shopId = Convert.ToInt32(e.CommandArgument);
 
-            if (e.CommandName == "DeleteShop")
+            if (e.CommandName == "EditShop")
+            {
+                var shop = SampleData.GetShopById(shopId);
+                if (shop != null)
+                {
+                    hfManageEditShopId.Value = shop.ShopId.ToString();
+                    txtManageEditShopNum.Text = shop.ShopNumber;
+                    txtManageEditShopName.Text = shop.ShopName;
+                    txtManageEditShopOwner.Text = shop.OwnerName;
+                    txtManageEditShopPhone.Text = shop.ContactNumber;
+
+                    var yardItem = ddlManageEditShopYard.Items.FindByText(shop.AssociatedYard);
+                    if (yardItem != null) ddlManageEditShopYard.SelectedValue = yardItem.Value;
+
+                    var statusItem = ddlManageEditShopStatus.Items.FindByValue(shop.Status);
+                    if (statusItem != null) ddlManageEditShopStatus.SelectedValue = statusItem.Value;
+
+                    pnlEditManageShopForm.Visible = true;
+                    pnlAddShopForm.Visible = false;
+                    pnlManageNotice.Visible = false;
+                }
+            }
+            else if (e.CommandName == "DeleteShop")
             {
                 SampleData.DeleteShop(shopId);
                 pnlManageNotice.Visible = true;
-                litManageNotice.Text = string.Format("&#10003; Demo: Shop #{0} deleted from directory.", shopId);
+                litManageNotice.Text = string.Format("&#10003; Shop #{0} deleted from directory.", shopId);
                 BindShops();
             }
             else if (e.CommandName == "ToggleShop")
             {
                 SampleData.ToggleShopStatus(shopId);
                 pnlManageNotice.Visible = true;
-                litManageNotice.Text = string.Format("&#10003; Demo: Shop #{0} status toggled.", shopId);
+                litManageNotice.Text = string.Format("&#10003; Shop #{0} status toggled.", shopId);
                 BindShops();
             }
         }

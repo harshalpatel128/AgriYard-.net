@@ -996,22 +996,62 @@ ORDER BY y.YardId, CAST(CASE WHEN ISNUMERIC(s.ShopNumber) = 1 THEN s.ShopNumber 
             return list;
         }
 
+        public static ShopModel GetShopById(int shopId)
+        {
+            try
+            {
+                string sql = @"
+SELECT s.ShopId, s.ShopNumber, s.ShopName, s.OwnerName, s.ContactNumber, s.Status,
+       y.YardCode, ISNULL(y.YardName, 'Rajkot Marketing Yard') AS YardName
+FROM Shops s
+LEFT JOIN YardShops ys ON s.ShopId = ys.ShopId
+LEFT JOIN MarketingYards y ON ys.YardId = y.YardId
+WHERE s.ShopId = @ShopId;";
+
+                var dt = ExecuteDataTable(sql, new SqlParameter("@ShopId", shopId));
+                if (dt.Rows.Count > 0)
+                {
+                    var row = dt.Rows[0];
+                    return new ShopModel(
+                        Convert.ToInt32(row["ShopId"]),
+                        row["ShopName"].ToString(),
+                        row["ContactNumber"].ToString(),
+                        row["YardName"].ToString(),
+                        row["OwnerName"].ToString(),
+                        row["ShopNumber"].ToString()
+                    )
+                    {
+                        Status = row["Status"].ToString(),
+                        IsTrusted = row["Status"].ToString() == "Active"
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("DbHelper.GetShopById exception: " + ex.Message);
+            }
+            return null;
+        }
+
         public static bool AddShop(ShopModel shop)
         {
             try
             {
                 string sql = @"
 INSERT INTO Shops (ShopNumber, ShopName, OwnerName, ContactNumber, Status, CreatedAt)
-VALUES (@Number, @Name, @Owner, @Contact, 'Active', GETDATE());
+VALUES (@Number, @Name, @Owner, @Contact, ISNULL(@Status, 'Active'), GETDATE());
 DECLARE @NewShopId INT = SCOPE_IDENTITY();
+DECLARE @YId INT = ISNULL((SELECT TOP 1 YardId FROM MarketingYards WHERE YardName = @Yard OR ShortName = @Yard OR YardCode = @Yard), 1);
 INSERT INTO YardShops (YardId, ShopId, AssignedAt)
-VALUES (ISNULL((SELECT TOP 1 YardId FROM MarketingYards WHERE YardName = @Yard OR ShortName = @Yard), 1), @NewShopId, GETDATE());";
+VALUES (@YId, @NewShopId, GETDATE());
+UPDATE MarketingYards SET TotalShopsCount = (SELECT COUNT(*) FROM YardShops WHERE YardId = @YId) WHERE YardId = @YId;";
 
                 int rows = ExecuteNonQuery(sql,
                     new SqlParameter("@Number", string.IsNullOrEmpty(shop.ShopNumber) ? "Shop #" + (new Random().Next(50, 99)) : shop.ShopNumber),
                     new SqlParameter("@Name", shop.ShopName),
                     new SqlParameter("@Owner", string.IsNullOrEmpty(shop.OwnerName) ? "Shop Owner" : shop.OwnerName),
                     new SqlParameter("@Contact", shop.ContactNumber ?? "+91 98000 00000"),
+                    new SqlParameter("@Status", string.IsNullOrEmpty(shop.Status) ? "Active" : shop.Status),
                     new SqlParameter("@Yard", shop.AssociatedYard ?? "Rajkot Marketing Yard"));
 
                 return rows > 0;
@@ -1023,13 +1063,58 @@ VALUES (ISNULL((SELECT TOP 1 YardId FROM MarketingYards WHERE YardName = @Yard O
             }
         }
 
+        public static bool UpdateShop(ShopModel shop)
+        {
+            try
+            {
+                string sql = @"
+UPDATE Shops 
+SET ShopNumber = @Number, 
+    ShopName = @Name, 
+    OwnerName = @Owner, 
+    ContactNumber = @Contact, 
+    Status = @Status 
+WHERE ShopId = @ShopId;
+
+IF EXISTS (SELECT 1 FROM MarketingYards WHERE YardName = @Yard OR ShortName = @Yard OR YardCode = @Yard)
+BEGIN
+    DECLARE @YId INT = (SELECT TOP 1 YardId FROM MarketingYards WHERE YardName = @Yard OR ShortName = @Yard OR YardCode = @Yard);
+    IF EXISTS (SELECT 1 FROM YardShops WHERE ShopId = @ShopId)
+        UPDATE YardShops SET YardId = @YId WHERE ShopId = @ShopId;
+    ELSE
+        INSERT INTO YardShops (YardId, ShopId, AssignedAt) VALUES (@YId, @ShopId, GETDATE());
+    
+    UPDATE MarketingYards SET TotalShopsCount = (SELECT COUNT(*) FROM YardShops WHERE YardId = @YId) WHERE YardId = @YId;
+END";
+
+                int rows = ExecuteNonQuery(sql,
+                    new SqlParameter("@Number", shop.ShopNumber),
+                    new SqlParameter("@Name", shop.ShopName),
+                    new SqlParameter("@Owner", shop.OwnerName),
+                    new SqlParameter("@Contact", shop.ContactNumber),
+                    new SqlParameter("@Status", string.IsNullOrEmpty(shop.Status) ? "Active" : shop.Status),
+                    new SqlParameter("@Yard", shop.AssociatedYard ?? "Rajkot Marketing Yard"),
+                    new SqlParameter("@ShopId", shop.ShopId));
+
+                return rows > 0;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("DbHelper.UpdateShop exception: " + ex.Message);
+                return false;
+            }
+        }
+
         public static bool DeleteShop(int shopId)
         {
             try
             {
                 string sql = @"
+DECLARE @YId INT = (SELECT TOP 1 YardId FROM YardShops WHERE ShopId = @ShopId);
 DELETE FROM YardShops WHERE ShopId = @ShopId;
-DELETE FROM Shops WHERE ShopId = @ShopId;";
+DELETE FROM Shops WHERE ShopId = @ShopId;
+IF @YId IS NOT NULL
+    UPDATE MarketingYards SET TotalShopsCount = (SELECT COUNT(*) FROM YardShops WHERE YardId = @YId) WHERE YardId = @YId;";
                 return ExecuteNonQuery(sql, new SqlParameter("@ShopId", shopId)) > 0;
             }
             catch (Exception ex)

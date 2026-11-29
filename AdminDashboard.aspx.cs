@@ -403,9 +403,14 @@ namespace AgriYard
                 LoadSelectedRate();
 
                 pnlUpdateFeedback.Visible = true;
-                litUpdateFeedback.Text = string.Format("&#8505; Loaded rates for <strong>{0}</strong> at <strong>{1}</strong> into edit form below. Modify prices and click green button to save.",
+                litUpdateFeedback.Text = string.Format("&#8505; Loaded rates for <strong>{0}</strong> at <strong>{1}</strong> into edit form. Modify prices and click save button.",
                     ddlSelectCrop.SelectedItem != null ? ddlSelectCrop.SelectedItem.Text : cropId,
-                    ddlSelectYard.SelectedItem != null ? ddlSelectYard.SelectedItem.Text : yardId);
+                    ddlMasterYardSelector.SelectedItem != null ? ddlMasterYardSelector.SelectedItem.Text : yardId);
+
+                pnlYardRatesFeedback.Visible = true;
+                litYardRatesFeedback.Text = string.Format("&#8505; Selected <strong>{0}</strong> at <strong>{1}</strong> for editing.",
+                    ddlSelectCrop.SelectedItem != null ? ddlSelectCrop.SelectedItem.Text : cropId,
+                    ddlMasterYardSelector.SelectedItem != null ? ddlMasterYardSelector.SelectedItem.Text : yardId);
             }
         }
 

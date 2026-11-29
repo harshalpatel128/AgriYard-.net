@@ -1,6 +1,30 @@
-<%@ Page Title="Admin Dashboard" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminDashboard.aspx.cs" Inherits="AgriYard.AdminDashboard" %>
+<%@ Page Title="Admin Dashboard" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminDashboard.aspx.cs" Inherits="AgriYard.AdminDashboard" MaintainScrollPositionOnPostback="true" %>
 
 <asp:Content ID="AdminHead1" ContentPlaceHolderID="AdminHeadContent" runat="server">
+    <script type="text/javascript">
+        // Prevent browser from automatically jumping or scrolling down on postbacks / edit clicks
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        window.addEventListener('beforeunload', function () {
+            sessionStorage.setItem('adminDashboard_scrollY', window.pageYOffset || document.documentElement.scrollTop);
+        });
+
+        (function () {
+            var savedY = sessionStorage.getItem('adminDashboard_scrollY');
+            if (savedY !== null) {
+                var pos = parseInt(savedY, 10);
+                window.scrollTo(0, pos);
+                window.addEventListener('DOMContentLoaded', function () {
+                    window.scrollTo(0, pos);
+                });
+                window.addEventListener('load', function () {
+                    window.scrollTo(0, pos);
+                });
+            }
+        })();
+    </script>
 </asp:Content>
 
 <asp:Content ID="AdminMain1" ContentPlaceHolderID="AdminMainContent" runat="server">
@@ -69,7 +93,7 @@
                 </div>
             </div>
             <div style="display: flex; gap: 10px; align-items: center;">
-                <asp:HyperLink ID="lnkLiveYardPage" runat="server" Target="_blank" CssClass="btn btn-outline" Style="font-size: 13px; padding: 9px 16px; display: inline-flex; align-items: center; gap: 6px;">
+                <asp:HyperLink ID="lnkLiveYardPage" runat="server" CssClass="btn btn-outline" Style="font-size: 13px; padding: 9px 16px; display: inline-flex; align-items: center; gap: 6px;">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                     View Live Yard Page
                 </asp:HyperLink>
@@ -203,7 +227,7 @@
                                     </span>
                                 </td>
                                 <td style="text-align: right;">
-                                    <asp:LinkButton ID="btnEditThisCrop" runat="server" CommandName="EditCropRate" CommandArgument='<%# Eval("CropId") %>' CssClass="btn-table-action" ToolTip="Load into quick edit form below">
+                                    <asp:LinkButton ID="btnEditThisCrop" runat="server" CommandName="EditCropRate" CommandArgument='<%# Eval("CropId") %>' CssClass="btn-table-action" ToolTip="Edit rates for this crop">
                                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                         Edit Rates
                                     </asp:LinkButton>
@@ -502,8 +526,7 @@
                 <div class="form-group" style="margin-bottom: 0;">
                     <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Status</label>
                     <asp:DropDownList ID="ddlEditShopStatus" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;">
-                        <asp:ListItem Value="Active">Active</asp:ListItem>
-                        <asp:ListItem Value="Suspended">Suspended</asp:ListItem>
+                        <asp:ListItem Value="Active" Selected="True">Active</asp:ListItem>
                     </asp:DropDownList>
                 </div>
             </div>
@@ -586,10 +609,6 @@
                                     <asp:LinkButton ID="btnEditShop" runat="server" CommandName="EditShop" CommandArgument='<%# Eval("ShopId") %>' CssClass="btn-table-action" Style="margin-right: 6px; padding: 5px 12px; font-size: 12px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; background: #fff8e1; color: #e65100; border: 1px solid #ffe082;">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                         Edit
-                                    </asp:LinkButton>
-                                    <asp:LinkButton ID="btnToggleShop" runat="server" CommandName="ToggleStatus" CommandArgument='<%# Eval("ShopId") %>' CssClass="btn-table-action" Style="margin-right: 6px; padding: 5px 12px; font-size: 12px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9;">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        Toggle
                                     </asp:LinkButton>
                                     <asp:LinkButton ID="btnDeleteShop" runat="server" CommandName="DeleteShop" CommandArgument='<%# Eval("ShopId") %>' CssClass="btn-table-danger" Style="padding: 5px 12px; font-size: 12px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; background: #ffebee; color: #c62828; border: 1px solid #ffcdd2;" OnClientClick="return confirm('Delete this shop?');">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>

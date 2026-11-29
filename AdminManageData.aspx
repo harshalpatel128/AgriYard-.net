@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Manage Data" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminManageData.aspx.cs" Inherits="AgriYard.AdminManageData" %>
+﻿<%@ Page Title="Manage Data" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminManageData.aspx.cs" Inherits="AgriYard.AdminManageData" MaintainScrollPositionOnPostback="true" %>
 
 <asp:Content ID="AdminHead1" ContentPlaceHolderID="AdminHeadContent" runat="server">
 </asp:Content>
@@ -434,14 +434,9 @@
                                 Edit
                             </asp:LinkButton>
 
-                            <asp:LinkButton 
-                                ID="btnToggleShop" 
-                                runat="server" 
-                                CommandName="ToggleShop" 
-                                CommandArgument='<%# Eval("ShopId") %>' 
-                                CssClass='<%# Eval("Status").ToString() == "Active" ? "user-status-badge active-user" : "user-status-badge blocked-user" %>'>
+                            <span class='<%# Eval("Status").ToString() == "Active" ? "user-status-badge active-user" : "user-status-badge blocked-user" %>'>
                                 <%# Eval("Status") %>
-                            </asp:LinkButton>
+                            </span>
 
                             <asp:LinkButton 
                                 ID="btnDeleteShop" 

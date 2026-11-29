@@ -984,8 +984,8 @@ ORDER BY y.YardId, CAST(CASE WHEN ISNUMERIC(s.ShopNumber) = 1 THEN s.ShopNumber 
                         row["ShopNumber"].ToString()
                     )
                     {
-                        Status = row["Status"].ToString(),
-                        IsTrusted = row["Status"].ToString() == "Active"
+                        Status = "Active",
+                        IsTrusted = true
                     });
                 }
             }

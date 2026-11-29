@@ -620,7 +620,7 @@ SET YardName = @YardName, ShortName = @ShortName, LocationCity = @City, District
     ContactNumber = CASE WHEN ISNULL(@Contact, '') <> '' THEN @Contact ELSE ContactNumber END,
     TotalShopsCount = @Shops, EstablishedYear = @Year,
     ImageUrl = CASE WHEN ISNULL(@ImageUrl, '') <> '' THEN @ImageUrl ELSE ImageUrl END
-WHERE YardCode = @Code;";
+WHERE YardCode = @Code OR YardCode = LOWER(@Code) OR ShortName = @Code OR YardName LIKE '%' + @Code + '%';";
 
                 string city = yard.Location.Split(',')[0].Trim();
                 int rows = ExecuteNonQuery(sql,

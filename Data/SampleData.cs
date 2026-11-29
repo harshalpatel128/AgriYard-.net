@@ -454,7 +454,11 @@ _shops = new List<ShopModel>
             DbHelper.UpdateYard(updatedYard);
             lock (_lock)
             {
-                var existing = _yards.FirstOrDefault(y => y.YardId.Equals(updatedYard.YardId, StringComparison.OrdinalIgnoreCase));
+                var existing = _yards.FirstOrDefault(y =>
+                    y.YardId.Equals(updatedYard.YardId, StringComparison.OrdinalIgnoreCase) ||
+                    (!string.IsNullOrEmpty(updatedYard.ShortName) && y.ShortName.Equals(updatedYard.ShortName, StringComparison.OrdinalIgnoreCase)) ||
+                    (!string.IsNullOrEmpty(updatedYard.YardName) && y.YardName.Equals(updatedYard.YardName, StringComparison.OrdinalIgnoreCase)));
+
                 if (existing != null)
                 {
                     existing.YardName = updatedYard.YardName;
@@ -462,7 +466,7 @@ _shops = new List<ShopModel>
                     existing.Location = updatedYard.Location;
                     existing.Address = updatedYard.Address;
                     existing.ContactNumber = updatedYard.ContactNumber;
-                    existing.TotalShops = updatedYard.TotalShops;
+                    existing.TotalShops = updatedYard.TotalShopsNumeric + "+ Shops";
                     existing.TotalShopsNumeric = updatedYard.TotalShopsNumeric;
                     existing.EstablishedYear = updatedYard.EstablishedYear;
                     if (!string.IsNullOrEmpty(updatedYard.ImageUrl))

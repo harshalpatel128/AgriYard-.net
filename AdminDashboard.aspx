@@ -30,6 +30,125 @@
         </div>
     </div>
 
+    <%-- Master APMC Yard Command Center (સૌથી ઉપર એક જ માસ્ટર યાર્ડ સિલેક્ટર) --%>
+    <div style="background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); border-radius: 16px; padding: 24px; margin-bottom: 24px; color: #ffffff; box-shadow: 0 8px 24px rgba(27, 94, 32, 0.25);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+                <div>
+                    <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: -0.3px;">🎯 Master APMC Yard Command Center / માર્કેટ યાર્ડ કંટ્રોલ સેન્ટર</h2>
+                    <p style="margin: 4px 0 0; font-size: 13.5px; color: #e8f5e9; opacity: 0.95;">Select an APMC marketing yard below to synchronize and manage all its profile details, live market rates, and merchant shops in one place:</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <label style="margin: 0; font-weight: 700; font-size: 14px; color: #ffffff; white-space: nowrap;">Select APMC Yard:</label>
+                <asp:DropDownList ID="ddlMasterYardSelector" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlMasterYardSelector_SelectedIndexChanged" Style="width: 270px; height: 44px; font-weight: 700; font-size: 14.5px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #1b5e20; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                </asp:DropDownList>
+            </div>
+        </div>
+    </div>
+
+    <%-- Global Feedback / Notice Banner --%>
+    <asp:Panel ID="pnlMasterYardNotice" runat="server" Visible="false" CssClass="demo-success-banner" Style="margin-bottom: 24px;">
+        <asp:Literal ID="litMasterYardNotice" runat="server" />
+    </asp:Panel>
+
+    <%-- Section 0: Selected Yard Profile Overview & Common Edit Form --%>
+    <div class="admin-form-card" style="margin-bottom: 28px; border: 1.5px solid #d4e3d4;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+            <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap;">
+                <asp:Image ID="imgSelectedYardPreview" runat="server" Style="width: 110px; height: 75px; object-fit: cover; border-radius: 10px; border: 2px solid #e0ece0; box-shadow: 0 2px 8px rgba(0,0,0,0.06);" />
+                <div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                        <h3 class="admin-section-heading" style="margin: 0; font-size: 20px; color: #1b5e20;"><asp:Literal ID="litSelectedYardTitle" runat="server" /></h3>
+                        <span style="background: #e8f5e9; color: #2e7d32; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; border: 1px solid #c8e6c9;">APMC YARD</span>
+                    </div>
+                    <p style="font-size: 13.5px; color: #586e58; margin: 0;"><asp:Literal ID="litSelectedYardMeta" runat="server" /></p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <asp:HyperLink ID="lnkLiveYardPage" runat="server" Target="_blank" CssClass="btn btn-outline" Style="font-size: 13px; padding: 9px 16px; display: inline-flex; align-items: center; gap: 6px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    View Live Yard Page
+                </asp:HyperLink>
+                <asp:Button ID="btnToggleEditYardInfo" runat="server" Text="✏️ Edit Yard Details / યાર્ડની વિગતો બદલો" CssClass="btn btn-primary" OnClick="btnToggleEditYardInfo_Click" Style="font-size: 13px; padding: 9px 18px; font-weight: 700; border-radius: 8px;" />
+            </div>
+        </div>
+
+        <%-- Quick Info Summary Grid --%>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; background: #fbfdfb; border: 1px solid #e5ede5; border-radius: 12px; padding: 16px 20px;">
+            <div>
+                <span style="font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: #607560; letter-spacing: 0.5px;">Address:</span>
+                <div style="font-size: 13.5px; font-weight: 600; color: #1b5e20; margin-top: 2px;"><asp:Literal ID="litSelectedYardAddress" runat="server" /></div>
+            </div>
+            <div>
+                <span style="font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: #607560; letter-spacing: 0.5px;">Helpline / Contact:</span>
+                <div style="font-size: 13.5px; font-weight: 700; color: #1b5e20; font-family: monospace; margin-top: 2px;"><asp:Literal ID="litSelectedYardContact" runat="server" /></div>
+            </div>
+            <div>
+                <span style="font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: #607560; letter-spacing: 0.5px;">Established Year:</span>
+                <div style="font-size: 13.5px; font-weight: 600; color: #1b5e20; margin-top: 2px;"><asp:Literal ID="litSelectedYardEst" runat="server" /></div>
+            </div>
+            <div>
+                <span style="font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: #607560; letter-spacing: 0.5px;">Registered Shops:</span>
+                <div style="font-size: 13.5px; font-weight: 700; color: #2e7d32; margin-top: 2px;"><asp:Literal ID="litSelectedYardShopsCount" runat="server" /></div>
+            </div>
+        </div>
+
+        <%-- Expandable Master Yard Edit Form (આખા યાર્ડની તમામ વિગતો એક જ જગ્યાએ - એક કોમન બટન સાથે) --%>
+        <asp:Panel ID="pnlMasterYardEditForm" runat="server" Visible="false" Style="margin-top: 20px; background: #fffdf5; border: 2px solid #fbc02d; border-radius: 14px; padding: 22px; box-shadow: 0 4px 16px rgba(251, 192, 45, 0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="background: #fbc02d; color: #5d4037; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 12px;">EDIT ALL INFO</span>
+                    <h4 style="font-size: 16px; font-weight: 700; color: #5d4037; margin: 0;">✏️ Edit APMC Marketing Yard Full Details / આખા યાર્ડની તમામ માહિતી બદલો</h4>
+                </div>
+                <asp:Button ID="btnCloseEditYardTop" runat="server" Text="✕" CssClass="btn-link" OnClick="btnCancelEditYardInfo_Click" Style="color: #8d6e63; font-size: 18px; text-decoration: none; border: none; background: none; cursor: pointer;" />
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Yard Full Name</label>
+                    <asp:TextBox ID="txtMasterYardName" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Short Code / City Code</label>
+                    <asp:TextBox ID="txtMasterYardShortName" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Location / District</label>
+                    <asp:TextBox ID="txtMasterYardCity" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Contact / Helpline Phone</label>
+                    <asp:TextBox ID="txtMasterYardPhone" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Established Year</label>
+                    <asp:TextBox ID="txtMasterYardYear" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Total Shops Count</label>
+                    <asp:TextBox ID="txtMasterYardShops" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Full Postal Address</label>
+                    <asp:TextBox ID="txtMasterYardAddress" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 0;">
+                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #5d4037;">Yard Image URL / Path</label>
+                    <asp:TextBox ID="txtMasterYardImageUrl" runat="server" CssClass="form-control" Style="height: 42px; border-radius: 8px; border: 1px solid #d7ccc8;" />
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                <asp:Button ID="btnCancelEditYardInfo" runat="server" Text="Cancel / રદ કરો" CssClass="btn btn-outline" OnClick="btnCancelEditYardInfo_Click" Style="padding: 10px 22px; font-weight: 600; border-radius: 8px;" />
+                <asp:Button ID="btnSaveMasterYardInfo" runat="server" Text="💾 Save All Yard Info / તમામ માહિતી સાચવો" CssClass="btn btn-primary" OnClick="btnSaveMasterYardInfo_Click" Style="padding: 10px 24px; font-weight: 700; border-radius: 8px; background: #e65100; border-color: #e65100;" />
+            </div>
+        </asp:Panel>
+    </div>
+
     <%-- Section 1: Per-Yard Crop Rates Table & Quick Management --%>
     <div class="admin-form-card" style="margin-bottom: 28px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">

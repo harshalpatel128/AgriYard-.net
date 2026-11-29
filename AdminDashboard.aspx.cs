@@ -18,6 +18,34 @@ namespace AgriYard
         protected Literal litTotalUsers;
         protected Literal litActiveYards;
 
+        // Master Yard Command Center controls
+        protected DropDownList ddlMasterYardSelector;
+        protected Panel pnlMasterYardNotice;
+        protected Literal litMasterYardNotice;
+        protected Literal litSelectedYardTitle;
+        protected Literal litSelectedYardMeta;
+        protected Literal litSelectedYardAddress;
+        protected Literal litSelectedYardContact;
+        protected Literal litSelectedYardEst;
+        protected Literal litSelectedYardShopsCount;
+        protected Image imgSelectedYardPreview;
+        protected Button btnToggleEditYardInfo;
+        protected HyperLink lnkLiveYardPage;
+
+        // Master Yard Edit Form controls
+        protected Panel pnlMasterYardEditForm;
+        protected TextBox txtMasterYardName;
+        protected TextBox txtMasterYardShortName;
+        protected TextBox txtMasterYardCity;
+        protected TextBox txtMasterYardAddress;
+        protected TextBox txtMasterYardPhone;
+        protected TextBox txtMasterYardYear;
+        protected TextBox txtMasterYardShops;
+        protected TextBox txtMasterYardImageUrl;
+        protected Button btnSaveMasterYardInfo;
+        protected Button btnCancelEditYardInfo;
+        protected Button btnCloseEditYardTop;
+
         // Yard-specific crop rate controls
         protected DropDownList ddlYardFilterRates;
         protected Panel pnlYardRatesFeedback;
@@ -85,6 +113,7 @@ namespace AgriYard
             {
                 BindMetrics();
                 BindDropdowns();
+                LoadMasterYardDetails();
                 BindYardCropRates();
                 LoadSelectedRate();
                 BindAdminShops();
@@ -101,6 +130,24 @@ namespace AgriYard
         {
             var yards = SampleData.GetAllYards();
 
+            // Master Yard Selector
+            string prevMaster = ddlMasterYardSelector.SelectedValue;
+            ddlMasterYardSelector.Items.Clear();
+            foreach (var y in yards)
+            {
+                ddlMasterYardSelector.Items.Add(new ListItem(y.YardName, y.YardId));
+            }
+            if (!string.IsNullOrEmpty(prevMaster) && ddlMasterYardSelector.Items.FindByValue(prevMaster) != null)
+            {
+                ddlMasterYardSelector.SelectedValue = prevMaster;
+            }
+            else if (ddlMasterYardSelector.Items.Count > 0)
+            {
+                ddlMasterYardSelector.SelectedIndex = 0;
+            }
+
+            string currentMasterYard = ddlMasterYardSelector.SelectedValue;
+
             // Yard Filter for Crop Rates
             string prevYardRates = ddlYardFilterRates.SelectedValue;
             ddlYardFilterRates.Items.Clear();
@@ -108,7 +155,11 @@ namespace AgriYard
             {
                 ddlYardFilterRates.Items.Add(new ListItem(y.YardName, y.YardId));
             }
-            if (!string.IsNullOrEmpty(prevYardRates) && ddlYardFilterRates.Items.FindByValue(prevYardRates) != null)
+            if (!string.IsNullOrEmpty(currentMasterYard) && ddlYardFilterRates.Items.FindByValue(currentMasterYard) != null)
+            {
+                ddlYardFilterRates.SelectedValue = currentMasterYard;
+            }
+            else if (!string.IsNullOrEmpty(prevYardRates) && ddlYardFilterRates.Items.FindByValue(prevYardRates) != null)
             {
                 ddlYardFilterRates.SelectedValue = prevYardRates;
             }
@@ -120,7 +171,11 @@ namespace AgriYard
             {
                 ddlSelectYard.Items.Add(new ListItem(y.YardName, y.YardId));
             }
-            if (!string.IsNullOrEmpty(prevSelectYard) && ddlSelectYard.Items.FindByValue(prevSelectYard) != null)
+            if (!string.IsNullOrEmpty(currentMasterYard) && ddlSelectYard.Items.FindByValue(currentMasterYard) != null)
+            {
+                ddlSelectYard.SelectedValue = currentMasterYard;
+            }
+            else if (!string.IsNullOrEmpty(prevSelectYard) && ddlSelectYard.Items.FindByValue(prevSelectYard) != null)
             {
                 ddlSelectYard.SelectedValue = prevSelectYard;
             }
@@ -154,7 +209,11 @@ namespace AgriYard
                 ddlFilterShopsYard.Items.Add(new ListItem(y.YardName, y.YardId));
             }
             ddlFilterShopsYard.Items.Add(new ListItem("All Marketing Yards", "all"));
-            if (!string.IsNullOrEmpty(prevShopFilter) && ddlFilterShopsYard.Items.FindByValue(prevShopFilter) != null)
+            if (!string.IsNullOrEmpty(currentMasterYard) && ddlFilterShopsYard.Items.FindByValue(currentMasterYard) != null)
+            {
+                ddlFilterShopsYard.SelectedValue = currentMasterYard;
+            }
+            else if (!string.IsNullOrEmpty(prevShopFilter) && ddlFilterShopsYard.Items.FindByValue(prevShopFilter) != null)
             {
                 ddlFilterShopsYard.SelectedValue = prevShopFilter;
             }
@@ -162,6 +221,133 @@ namespace AgriYard
             {
                 ddlFilterShopsYard.SelectedIndex = 0;
             }
+        }
+
+        public void LoadMasterYardDetails()
+        {
+            string yardId = ddlMasterYardSelector.SelectedValue;
+            if (string.IsNullOrEmpty(yardId) && ddlMasterYardSelector.Items.Count > 0)
+            {
+                yardId = ddlMasterYardSelector.Items[0].Value;
+            }
+
+            var yard = SampleData.GetYardById(yardId);
+            if (yard != null)
+            {
+                litSelectedYardTitle.Text = yard.YardName;
+                litSelectedYardMeta.Text = string.Format("{0} &bull; Est. {1} &bull; Code: {2}", yard.Location, yard.EstablishedYear, yard.YardId.ToUpper());
+                litSelectedYardAddress.Text = yard.Address;
+                litSelectedYardContact.Text = yard.ContactNumber;
+                litSelectedYardEst.Text = yard.EstablishedYear.ToString();
+                litSelectedYardShopsCount.Text = yard.TotalShops;
+                imgSelectedYardPreview.ImageUrl = !string.IsNullOrEmpty(yard.ImageUrl) ? yard.ImageUrl : "/Images/yard_rajkot.jpg";
+                imgSelectedYardPreview.AlternateText = yard.YardName;
+                lnkLiveYardPage.NavigateUrl = "~/YardDetails.aspx?yard=" + Server.UrlEncode(yard.YardId);
+
+                // Pre-fill master edit form
+                txtMasterYardName.Text = yard.YardName;
+                txtMasterYardShortName.Text = yard.ShortName ?? yard.YardId;
+                txtMasterYardCity.Text = yard.Location;
+                txtMasterYardAddress.Text = yard.Address;
+                txtMasterYardPhone.Text = yard.ContactNumber;
+                txtMasterYardYear.Text = yard.EstablishedYear.ToString();
+                txtMasterYardShops.Text = yard.TotalShopsNumeric.ToString();
+                txtMasterYardImageUrl.Text = yard.ImageUrl;
+            }
+        }
+
+        protected void ddlMasterYardSelector_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string selectedYardId = ddlMasterYardSelector.SelectedValue;
+
+            // Synchronize all sub-sections to this chosen yard
+            if (ddlYardFilterRates.Items.FindByValue(selectedYardId) != null)
+                ddlYardFilterRates.SelectedValue = selectedYardId;
+
+            if (ddlSelectYard.Items.FindByValue(selectedYardId) != null)
+                ddlSelectYard.SelectedValue = selectedYardId;
+
+            if (ddlFilterShopsYard.Items.FindByValue(selectedYardId) != null)
+                ddlFilterShopsYard.SelectedValue = selectedYardId;
+
+            pnlMasterYardNotice.Visible = false;
+            pnlMasterYardEditForm.Visible = false;
+            pnlYardRatesFeedback.Visible = false;
+            pnlUpdateFeedback.Visible = false;
+            pnlShopAdminFeedback.Visible = false;
+            pnlEditShopForm.Visible = false;
+
+            LoadMasterYardDetails();
+            BindYardCropRates();
+            LoadSelectedRate();
+            BindAdminShops();
+        }
+
+        protected void btnToggleEditYardInfo_Click(object sender, EventArgs e)
+        {
+            pnlMasterYardEditForm.Visible = !pnlMasterYardEditForm.Visible;
+            if (pnlMasterYardEditForm.Visible)
+            {
+                LoadMasterYardDetails();
+            }
+        }
+
+        protected void btnCancelEditYardInfo_Click(object sender, EventArgs e)
+        {
+            pnlMasterYardEditForm.Visible = false;
+        }
+
+        protected void btnSaveMasterYardInfo_Click(object sender, EventArgs e)
+        {
+            string yardId = ddlMasterYardSelector.SelectedValue;
+            var yard = SampleData.GetYardById(yardId);
+            if (yard == null) return;
+
+            string name = txtMasterYardName.Text.Trim();
+            string shortName = txtMasterYardShortName.Text.Trim();
+            string city = txtMasterYardCity.Text.Trim();
+            string address = txtMasterYardAddress.Text.Trim();
+            string phone = txtMasterYardPhone.Text.Trim();
+            int year;
+            if (!int.TryParse(txtMasterYardYear.Text.Trim(), out year)) year = yard.EstablishedYear;
+            int shops;
+            if (!int.TryParse(txtMasterYardShops.Text.Trim(), out shops)) shops = yard.TotalShopsNumeric;
+            string imageUrl = txtMasterYardImageUrl.Text.Trim();
+            if (string.IsNullOrEmpty(imageUrl)) imageUrl = yard.ImageUrl;
+
+            if (string.IsNullOrEmpty(name))
+            {
+                pnlMasterYardNotice.Visible = true;
+                litMasterYardNotice.Text = "Please enter a valid Yard Name.";
+                return;
+            }
+
+            var updatedYard = new YardModel(
+                yard.YardId,
+                name,
+                string.IsNullOrEmpty(shortName) ? yard.ShortName : shortName,
+                city,
+                address,
+                phone,
+                shops + "+ Shops",
+                shops,
+                year,
+                imageUrl
+            );
+
+            SampleData.UpdateYard(updatedYard);
+
+            pnlMasterYardEditForm.Visible = false;
+            pnlMasterYardNotice.Visible = true;
+            litMasterYardNotice.Text = string.Format("&#10003; <strong>{0}</strong> details updated successfully! Live in database and visible immediately on user website (Yard Details & Directory)!", Server.HtmlEncode(name));
+
+            BindDropdowns();
+            if (ddlMasterYardSelector.Items.FindByValue(yardId) != null)
+                ddlMasterYardSelector.SelectedValue = yardId;
+
+            LoadMasterYardDetails();
+            BindYardCropRates();
+            BindAdminShops();
         }
 
         private void BindYardCropRates()

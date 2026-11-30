@@ -14,7 +14,6 @@ namespace AgriYard
     {
         // Controls declared in Default.aspx
         protected Literal litGreeting;
-        protected Literal litTodayDate;
         protected TextBox txtDashboardSearch;
         protected Repeater rptMarketingYards;
         protected Repeater rptTopGainers;
@@ -27,8 +26,6 @@ namespace AgriYard
         {
             if (!IsPostBack)
             {
-                litTodayDate.Text = DateTime.Now.ToString("dd MMM yyyy");
-
                 string greetingTime = "Good Day";
                 int hour = DateTime.Now.Hour;
                 if (hour < 12) greetingTime = "Good Morning";

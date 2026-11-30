@@ -7,14 +7,11 @@
 
 <asp:Content ID="MainContent1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="content-container">
-        <%-- Top Header Row: Greeting & Current Date Badge (Page 4) --%>
+        <%-- Top Header Row: Greeting (Page 4) --%>
         <div class="dash-header-row">
             <div>
                 <h1 class="dash-greeting-title"><asp:Literal ID="litGreeting" runat="server">Good Morning!</asp:Literal></h1>
                 <p class="dash-greeting-sub">Check today's market rates</p>
-            </div>
-            <div>
-                <span class="date-pill-badge"><asp:Literal ID="litTodayDate" runat="server">Today</asp:Literal></span>
             </div>
         </div>
 

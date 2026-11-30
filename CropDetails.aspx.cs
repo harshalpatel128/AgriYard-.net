@@ -48,8 +48,9 @@ namespace AgriYard
             }
 
             // Bind 7-day history table specifically for this crop and this yard
+            string activeCrop = rate != null ? rate.CropId : (cropId ?? "wheat");
             string activeYard = rate != null ? rate.YardId : (yardId ?? "rajkot");
-            rptSevenDayHistory.DataSource = SampleData.Get7DayHistory(cropId, activeYard);
+            rptSevenDayHistory.DataSource = SampleData.Get7DayHistory(activeCrop, activeYard);
             rptSevenDayHistory.DataBind();
         }
     }

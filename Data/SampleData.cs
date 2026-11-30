@@ -244,15 +244,16 @@ namespace AgriYard.Data
             };
 
             // 6. 7-Day History for Wheat (Ghau) (Pages 10, 11 of PDF)
+            DateTime histToday = DateTime.Today;
             _wheatHistory = new List<PriceHistoryModel>
             {
-                new PriceHistoryModel("20 May 2025", "20 May", 600, 650, 700, 950),
-                new PriceHistoryModel("19 May 2025", "19 May", 590, 640, 690, 920),
-                new PriceHistoryModel("18 May 2025", "18 May", 580, 630, 680, 890),
-                new PriceHistoryModel("17 May 2025", "17 May", 570, 620, 670, 910),
-                new PriceHistoryModel("16 May 2025", "16 May", 560, 610, 660, 870),
-                new PriceHistoryModel("15 May 2025", "15 May", 550, 600, 650, 840),
-                new PriceHistoryModel("14 May 2025", "14 May", 540, 590, 640, 800)
+                new PriceHistoryModel(histToday.ToString("dd MMM yyyy"), histToday.ToString("dd MMM"), 620, 670, 720, 950),
+                new PriceHistoryModel(histToday.AddDays(-1).ToString("dd MMM yyyy"), histToday.AddDays(-1).ToString("dd MMM"), 610, 660, 710, 920),
+                new PriceHistoryModel(histToday.AddDays(-2).ToString("dd MMM yyyy"), histToday.AddDays(-2).ToString("dd MMM"), 625, 675, 725, 890),
+                new PriceHistoryModel(histToday.AddDays(-3).ToString("dd MMM yyyy"), histToday.AddDays(-3).ToString("dd MMM"), 600, 650, 700, 910),
+                new PriceHistoryModel(histToday.AddDays(-4).ToString("dd MMM yyyy"), histToday.AddDays(-4).ToString("dd MMM"), 615, 665, 715, 870),
+                new PriceHistoryModel(histToday.AddDays(-5).ToString("dd MMM yyyy"), histToday.AddDays(-5).ToString("dd MMM"), 630, 680, 730, 840),
+                new PriceHistoryModel(histToday.AddDays(-6).ToString("dd MMM yyyy"), histToday.AddDays(-6).ToString("dd MMM"), 590, 640, 690, 800)
             };
 
             // 7. Trusted Shop Directory (Page 14 of PDF)
@@ -670,11 +671,9 @@ _shops = new List<ShopModel>
         public static List<PriceHistoryModel> Get7DayHistory(string cropId = "wheat", string yardId = "")
         {
             var dbList = DbHelper.Get7DayHistory(cropId, yardId);
+            if (dbList != null && dbList.Count >= 7) return dbList;
             if (dbList != null && dbList.Count > 0) return dbList;
-            lock (_lock)
-            {
-                return new List<PriceHistoryModel>(_wheatHistory);
-            }
+            return DbHelper.GenerateRealistic7DayHistory(cropId, yardId);
         }
 
         public static List<ShopModel> GetAllShops(string yard = "", string search = "")

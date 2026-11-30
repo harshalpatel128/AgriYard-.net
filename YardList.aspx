@@ -14,7 +14,7 @@
             </div>
         </div>
 
-        <div class="yards-grid" style="grid-template-columns: repeat(2, 1fr); gap: 24px;">
+        <div class="yards-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
             <asp:Repeater ID="rptAllYards" runat="server">
                 <ItemTemplate>
                     <div class="yard-card" style="padding-bottom: 16px;">

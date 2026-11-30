@@ -5,9 +5,10 @@
 </asp:Content>
 
 <asp:Content ID="MainContent1" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="content-container" style="max-width: 980px; margin: 0 auto; padding-top: 10px;">
-        <%-- Page Heading (Exact match to Page 6 of Figma PDF) --%>
-        <div style="margin-bottom: 28px;">
+    <div class="content-container" style="padding-top: 10px;">
+        <div style="max-width: 1050px; margin: 0 auto;">
+            <%-- Page Heading (Exact match to Page 6 of Figma PDF) --%>
+            <div style="margin-bottom: 28px;">
             <h1 style="font-size: 26px; font-weight: 800; color: #1e5e22; margin-bottom: 4px; letter-spacing: -0.3px;">
                 Advanced Filter &amp; Sort
             </h1>
@@ -75,6 +76,7 @@
                     CssClass="btn-apply-green" 
                     OnClick="btnApplyFilters_Click" />
             </div>
+        </div>
         </div>
     </div>
 </asp:Content>

@@ -87,8 +87,8 @@
 
 .yards-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
     margin-bottom: 36px;
 }
 
@@ -111,7 +111,7 @@
 
 .yard-card-image {
     width: 100%;
-    height: 130px;
+    height: 160px;
     object-fit: cover;
     background-color: #eaf2ea;
     display: block;
@@ -257,17 +257,12 @@
 
 /* ==========================================================================
    5. RESPONSIVE DASHBOARD LAYOUT
-   Adapts 4-yard grid to 2-column on tablet and 1-column on mobile
+   Adapts header, trends, and yards grid to tablet and mobile
    ========================================================================== */
-@media (max-width: 992px) {
-    .yards-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
 @media (max-width: 768px) {
     .dash-header-row {
         flex-direction: column;
+        align-items: flex-start;
         gap: 12px;
     }
     .trends-split-row {
@@ -275,7 +270,7 @@
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 580px) {
     .yards-grid {
         grid-template-columns: 1fr;
     }

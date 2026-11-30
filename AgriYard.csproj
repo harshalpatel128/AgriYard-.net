@@ -202,12 +202,10 @@
     <Content Include="Content\validation.css" />
     <Content Include="Scripts\site.js" />
     <Content Include="Scripts\market.js" />
-    <Content Include="Scripts\charts.js" />
     <Content Include="Images\yard_rajkot.jpg" />
     <Content Include="Images\yard_junagadh.jpg" />
     <Content Include="Images\yard_gondal.jpg" />
     <Content Include="Images\yard_mendarda.jpg" />
-    <Content Include="Images\price_trend_graph.png" />
     <Content Include="Images\yard_rajkot.svg" />
     <Content Include="Images\yard_junagadh.svg" />
     <Content Include="Images\yard_gondal.svg" />

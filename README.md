@@ -23,7 +23,7 @@ A complete, pixel-perfect, responsive agricultural market intelligence website b
 | **Presentation** | ASP.NET Web Forms (`.aspx`) | Web Controls, Repeaters, Master Pages |
 | **Validation** | 6 Native ASP.NET Validators | `RequiredField`, `Range`, `Compare`, `RegularExpression`, `Custom`, `ValidationSummary` |
 | **Styling** | Custom Responsive CSS3 | Modular CSS files with structured English comments |
-| **Scripting** | Pure Vanilla JavaScript & HTML5 Canvas | Lightweight client-side chart rendering and menu toggling |
+| **Scripting** | Pure Vanilla JavaScript | Dynamic theme engine and responsive mobile drawer |
 | **Database Design** | Microsoft SQL Server (T-SQL) | Standalone table creation script with keys, constraints & seed data |
 
 ---
@@ -42,9 +42,8 @@ Every screen from the 21-page design reference has been faithfully implemented:
 | **6** | **Advanced Filter & Sort**| `Market/FilterSort.aspx` | `/Market/FilterSort.aspx` | Radio buttons (High-Low, Low-High, Latest), Yard checkboxes, Clear All / Apply |
 | **7** | **Marketing Yard (Rajkot)**| `Yards/YardDetails.aspx` | `/Yards/YardDetails.aspx?id=rajkot` | Hero banner photo, Address, Total Shops (250+), Contact, Est 1985, Map button |
 | **8** | **Marketing Yard (Junagadh)**| `Yards/YardDetails.aspx`| `/Yards/YardDetails.aspx?id=junagadh`| Station Road address, 180+ Shops, Established 1988, Actions |
-| **9** | **Today's Market Rates** | `Market/Rates.aspx` | `/Market/Rates.aspx` | Crop, Arrival, Min, Avg, Max, "View Details" buttons, "Prices are for 20 Kg" badge |
-| **10**| **7-Day Trend Chart** | `Market/PriceHistory.aspx` | `/Market/PriceHistory.aspx?crop=wheat`| Wheat (Ghau) canvas line chart (Min, Avg, Max) & 7-day data table |
-| **11**| **Crop Price Details** | `Market/CropDetails.aspx` | `/Market/CropDetails.aspx?crop=wheat` | Today's Summary (980 bags, 19,600 kg), 3 Price cards (₹620, ₹670, ₹720), 7-day table |
+| **9** | **Today's Market Rates** | `Rates.aspx` | `/Rates.aspx` | Crop, Arrival, Min, Avg, Max, "View Details" buttons, "Prices are for 20 Kg" badge |
+| **10**| **Crop Price Details** | `CropDetails.aspx` | `/CropDetails.aspx?crop=wheat` | Today's Summary (980 bags, 19,600 kg), 3 Price cards (₹620, ₹670, ₹720), 7-day table |
 | **12**| **Price Rise / Gainers** | `Market/PriceRise.aspx` | `/Market/PriceRise.aspx` | Cotton (+17.39%), Soyabean (+14.04%), Wheat (+9.84%), Tuver (+7.25%), Garlic |
 | **13**| **Price Fall / Losers** | `Market/PriceFall.aspx` | `/Market/PriceFall.aspx` | Chana (-14.29%), Tuver (-10.67%), Soyabean (-9.09%), Wheat (-6.25%), Garlic |
 | **14**| **Trusted Shop Directory**| `Shops/ShopDirectory.aspx`| `/Shops/ShopDirectory.aspx` | 3x3 Card Grid of certified merchants with `tel:` call buttons & live filter |
@@ -108,7 +107,7 @@ The repository contains a standalone, production-ready SQL Server schema script:
 4. `dbo.MarketingYards` — APMC yards (Rajkot, Junagadh, Gondal, Mendarda) with addresses, contacts, shop counts, established years.
 5. `dbo.Crops` — Commodities (Wheat, Soyabean, Chana, Cotton, Tuver, Garlic) with Gujarati names and standard 20 Kg maund units.
 6. `dbo.DailyMarketRates` — Daily auction rates with bags arrival, `DECIMAL(10,2)` prices, and `MinPrice <= AvgPrice <= MaxPrice` check constraint.
-7. `dbo.MarketPriceHistory` — 7-day historical prices for trend charts.
+7. `dbo.MarketPriceHistory` — 7-day historical prices for tabular market logs.
 8. `dbo.Shops` — Trusted commission shops with contact numbers and yard associations.
 9. `dbo.YardShops` — Multi-yard shop branch associations.
 10. `dbo.BroadcastAlerts` — Targeted market bulletins and announcements.
@@ -156,7 +155,7 @@ Then navigate to:
 - Home Dashboard: [http://localhost:8080/Default.aspx](http://localhost:8080/Default.aspx)
 - Today's Market Rates: [http://localhost:8080/Market/Rates.aspx](http://localhost:8080/Market/Rates.aspx)
 - Crop Search (Garlic): [http://localhost:8080/Market/CropSearch.aspx](http://localhost:8080/Market/CropSearch.aspx)
-- Seven-Day Trend Chart: [http://localhost:8080/Market/PriceHistory.aspx](http://localhost:8080/Market/PriceHistory.aspx)
+- Crop Price Details: [http://localhost:8080/CropDetails.aspx](http://localhost:8080/CropDetails.aspx)
 - Price Rise (Gainers): [http://localhost:8080/Market/PriceRise.aspx](http://localhost:8080/Market/PriceRise.aspx)
 - Price Fall (Losers): [http://localhost:8080/Market/PriceFall.aspx](http://localhost:8080/Market/PriceFall.aspx)
 - Shop Directory: [http://localhost:8080/Shops/ShopDirectory.aspx](http://localhost:8080/Shops/ShopDirectory.aspx)
@@ -182,10 +181,9 @@ c:\website\
 │   ├── CropSearch.aspx & .cs                (Page 5: Crop Search Results)
 │   ├── FilterSort.aspx & .cs                (Page 6: Advanced Filter & Sort)
 │   ├── Rates.aspx & .cs                     (Page 9: Today's Market Rates)
-│   ├── PriceHistory.aspx & .cs              (Page 10: Seven-Day Price Trend Chart)
-│   ├── CropDetails.aspx & .cs               (Page 11: Crop Price Details)
-│   ├── PriceRise.aspx & .cs                 (Page 12: Price Rise / Top Gainers)
-│   └── PriceFall.aspx & .cs                 (Page 13: Price Fall / Top Losers)
+│   ├── CropDetails.aspx & .cs               (Page 10: Crop Price Details)
+│   ├── PriceRise.aspx & .cs                 (Page 11: Price Rise / Top Gainers)
+│   └── PriceFall.aspx & .cs                 (Page 12: Price Fall / Top Losers)
 ├── Yards/
 │   ├── YardDetails.aspx & .cs               (Pages 7 & 8: Marketing Yard Details)
 │   └── YardList.aspx & .cs                  (All APMC Yards Directory)
@@ -209,13 +207,12 @@ c:\website\
 │   ├── site.css                             (Global tokens, reset, navbar, footer)
 │   ├── auth.css                             (Auth card, form inputs, links)
 │   ├── dashboard.css                        (Greeting, yard grid, trends preview)
-│   ├── market.css                           (Tables, search cards, filters, chart styles)
+│   ├── market.css                           (Tables, search cards, filters, and rate styles)
 │   ├── admin.css                            (Admin sidebar, metrics, form rows)
 │   └── validation.css                       (Validator spans, highlights, error summary)
 ├── Scripts/
 │   ├── site.js                              (Mobile drawer, password toggles, modals)
-│   ├── market.js                            (Live shop search, filter helpers)
-│   └── charts.js                            (Canvas 7-day trend line chart renderer)
+│   └── market.js                            (Live shop search, filter helpers)
 ├── Images/
 │   ├── yard_rajkot.svg, yard_junagadh.svg, yard_gondal.svg, yard_mendarda.svg
 │   ├── avatar.svg, lock_icon.svg, help_icon.svg, garlic_icon.svg

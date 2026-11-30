@@ -1,7 +1,7 @@
 /* ==========================================================================
    AGRIYARD MARKET INTELLIGENCE STYLESHEET (market.css)
    Description: Styles for Today's Market Rates table, Crop Search Results,
-                Advanced Filter & Sort, 7-Day Trend Chart, Crop Details,
+                Advanced Filter & Sort, Crop Price Details,
                 Price Rise/Fall tables, Shop Directory, Profile, and Help.
    ========================================================================== */
 
@@ -452,7 +452,7 @@
 
 /* ==========================================================================
    5. CROP PRICE DETAILS & 7-DAY SUMMARY (PAGES 10, 11)
-   Two-column crop summary, 3 highlight price boxes, and trend line chart
+   Two-column crop summary, 3 highlight price boxes, and 7-day rate history table
    ========================================================================== */
 .crop-details-grid {
     display: grid;
@@ -549,57 +549,6 @@
 .min-box .price-box-amount { color: #e65100; }
 .avg-box .price-box-amount { color: var(--primary-green-dark); }
 .max-box .price-box-amount { color: #0d47a1; }
-
-/* 7-Day Trend Chart Container (Page 10) */
-.chart-container-card {
-    background-color: #ffffff;
-    border: 1px solid #e2eae2;
-    border-radius: 14px;
-    padding: 24px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-}
-
-.chart-canvas-wrapper {
-    position: relative;
-    width: 100%;
-    margin-bottom: 20px;
-}
-
-.trend-graph-img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 12px;
-    border: 1px solid #eef2ee;
-    background-color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-}
-
-.chart-legend {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    margin-top: 12px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-
-.dot-min { background-color: var(--primary-green); }
-.dot-avg { background-color: #555555; }
-.dot-max { background-color: #2196f3; }
 
 /* ==========================================================================
    6. TRUSTED SHOP DIRECTORY (PAGE 14)

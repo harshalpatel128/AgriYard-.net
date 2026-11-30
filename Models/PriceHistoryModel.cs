@@ -3,13 +3,13 @@ using System;
 namespace AgriYard.Models
 {
     /// <summary>
-    /// Represents a single historical day's price record for the 7-day price history table and chart.
+    /// Represents a single historical day's price record for the 7-day price history table.
     /// Matches page 10 and 11 of the Figma PDF design.
     /// </summary>
     public class PriceHistoryModel
     {
         public string DateString { get; set; }      // e.g. "20 May 2025"
-        public string ShortDate { get; set; }       // e.g. "20 May" (for chart X axis)
+        public string ShortDate { get; set; }       // e.g. "20 May"
         public decimal MinPrice { get; set; }       // e.g. 600
         public decimal AvgPrice { get; set; }       // e.g. 650
         public decimal MaxPrice { get; set; }       // e.g. 700

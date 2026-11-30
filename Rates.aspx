@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="Today's Market Rates" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="Rates.aspx.cs" Inherits="AgriYard.Rates" %>
 
 <asp:Content ID="HeadContent1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="~/Content/market.css" />
+    <link rel="stylesheet" href="/Content/market.css" />
 </asp:Content>
 
 <asp:Content ID="MainContent1" ContentPlaceHolderID="MainContent" runat="server">

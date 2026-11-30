@@ -2,7 +2,7 @@
 
 <asp:Content ID="HeadContent1" ContentPlaceHolderID="HeadContent" runat="server">
     <%-- Dashboard specific styling --%>
-    <link rel="stylesheet" href="~/Content/dashboard.css" />
+    <link rel="stylesheet" href="/Content/dashboard.css" />
 </asp:Content>
 
 <asp:Content ID="MainContent1" ContentPlaceHolderID="MainContent" runat="server">

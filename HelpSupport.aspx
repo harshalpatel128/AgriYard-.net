@@ -1,8 +1,8 @@
 ﻿<%@ Page Title="Help & Support" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="HelpSupport.aspx.cs" Inherits="AgriYard.HelpSupport" %>
 
 <asp:Content ID="HeadContent1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="~/Content/market.css" />
-    <link rel="stylesheet" href="~/Content/validation.css" />
+    <link rel="stylesheet" href="/Content/market.css" />
+    <link rel="stylesheet" href="/Content/validation.css" />
 </asp:Content>
 
 <asp:Content ID="MainContent1" ContentPlaceHolderID="MainContent" runat="server">

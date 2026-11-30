@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="Trusted Shop Directory" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="ShopDirectory.aspx.cs" Inherits="AgriYard.ShopDirectory" %>
 
 <asp:Content ID="HeadContent1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="~/Content/market.css" />
+    <link rel="stylesheet" href="/Content/market.css" />
 </asp:Content>
 
 <asp:Content ID="MainContent1" ContentPlaceHolderID="MainContent" runat="server">

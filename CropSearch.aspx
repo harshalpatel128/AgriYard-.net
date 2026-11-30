@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="Crop Search Results" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="CropSearch.aspx.cs" Inherits="AgriYard.CropSearch" %>
 
 <asp:Content ID="HeadContent1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="~/Content/market.css" />
+    <link rel="stylesheet" href="/Content/market.css" />
 </asp:Content>
 
 <asp:Content ID="MainContent1" ContentPlaceHolderID="MainContent" runat="server">

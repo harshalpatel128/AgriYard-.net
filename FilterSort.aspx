@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="Advanced Filter & Sort" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="FilterSort.aspx.cs" Inherits="AgriYard.FilterSort" %>
 
 <asp:Content ID="HeadContent1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="~/Content/market.css" />
+    <link rel="stylesheet" href="/Content/market.css" />
 </asp:Content>
 
 <asp:Content ID="MainContent1" ContentPlaceHolderID="MainContent" runat="server">

@@ -7,9 +7,9 @@
     <title>Forgot Password - AgriYard</title>
 
     <%-- Stylesheets --%>
-    <link rel="stylesheet" href="~/Content/site.css" />
-    <link rel="stylesheet" href="~/Content/auth.css" />
-    <link rel="stylesheet" href="~/Content/validation.css" />
+    <link rel="stylesheet" href="/Content/site.css" />
+    <link rel="stylesheet" href="/Content/auth.css" />
+    <link rel="stylesheet" href="/Content/validation.css" />
     <style id="dynamic-forgot-theme-style">
         <%= AgriYard.Data.ThemeHelper.GetDynamicThemeCss() %>
     </style>

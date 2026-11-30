@@ -7,9 +7,9 @@
     <title>Login - AgriYard</title>
 
     <%-- Authentication and Validation Stylesheets --%>
-    <link rel="stylesheet" href="~/Content/site.css" />
-    <link rel="stylesheet" href="~/Content/auth.css" />
-    <link rel="stylesheet" href="~/Content/validation.css" />
+    <link rel="stylesheet" href="/Content/site.css" />
+    <link rel="stylesheet" href="/Content/auth.css" />
+    <link rel="stylesheet" href="/Content/validation.css" />
     <style id="dynamic-login-theme-style">
         <%= AgriYard.Data.ThemeHelper.GetDynamicThemeCss() %>
     </style>

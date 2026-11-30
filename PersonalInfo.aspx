@@ -1,8 +1,8 @@
 <%@ Page Title="Personal Information" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="PersonalInfo.aspx.cs" Inherits="AgriYard.PersonalInfo" %>
 
 <asp:Content ID="HeadContent1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="~/Content/auth.css" />
-    <link rel="stylesheet" href="~/Content/validation.css" />
+    <link rel="stylesheet" href="/Content/auth.css" />
+    <link rel="stylesheet" href="/Content/validation.css" />
     <style>
         .profile-page-wrapper {
             max-width: 680px;

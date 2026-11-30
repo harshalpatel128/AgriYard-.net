@@ -34,7 +34,11 @@
             <h1 class="admin-page-title" style="margin-bottom: 4px;">Admin Dashboard</h1>
             <p style="font-size: 14px; color: #586e58; margin: 0;">Comprehensive multi-yard crop rate, shop, and pricing control</p>
         </div>
-        <div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 13.5px; font-weight: 700; color: var(--primary-green-dark); background: var(--primary-green-tint); padding: 7px 16px; border-radius: 20px; border: 1px solid var(--primary-border); display: inline-flex; align-items: center; gap: 6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                Today: <asp:Literal ID="litAdminTodayDate" runat="server" />
+            </span>
             <a href="<%= ResolveUrl("~/Default.aspx") %>" class="btn btn-outline" style="font-size: 13px; padding: 8px 16px;">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 View Live Site
@@ -321,7 +325,7 @@
 
             <div class="form-group" style="flex: 1;">
                 <asp:Label ID="lblDate" runat="server" CssClass="form-label">Date</asp:Label>
-                <asp:TextBox ID="txtDateDisplay" runat="server" CssClass="form-control" Text="21 May 2025 (Today)" ReadOnly="true" />
+                <asp:TextBox ID="txtDateDisplay" runat="server" CssClass="form-control" ReadOnly="true" />
             </div>
         </div>
 

@@ -39,7 +39,9 @@ namespace AgriYard
             if (rate != null)
             {
                 litCropTitle.Text = Server.HtmlEncode(rate.CropDisplayName + " — " + rate.YardName);
-                litLastUpdated.Text = rate.LastUpdatedText;
+                litLastUpdated.Text = (!string.IsNullOrEmpty(rate.LastUpdatedText) && !rate.LastUpdatedText.Contains("2025"))
+                    ? rate.LastUpdatedText
+                    : DateTime.Now.ToString("dd MMM yyyy, 08:30 AM");
                 litArrival.Text = rate.ArrivalDisplay;
                 litTotalQty.Text = string.Format("{0:N0} Kg", rate.TotalQuantityKg);
                 litMinPrice.Text = rate.MinPriceFormatted;

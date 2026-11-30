@@ -15,6 +15,7 @@ namespace AgriYard
     public partial class AdminDashboard : Page
     {
         // Metric controls
+        protected Literal litAdminTodayDate;
         protected Literal litTotalUsers;
         protected Literal litActiveYards;
 
@@ -112,6 +113,15 @@ namespace AgriYard
         {
             if (!IsPostBack)
             {
+                if (litAdminTodayDate != null)
+                {
+                    litAdminTodayDate.Text = DateTime.Today.ToString("dd MMM yyyy");
+                }
+                if (txtDateDisplay != null)
+                {
+                    txtDateDisplay.Text = DateTime.Today.ToString("dd MMM yyyy") + " (Today)";
+                }
+
                 BindMetrics();
                 BindDropdowns();
                 LoadMasterYardDetails();
@@ -486,6 +496,15 @@ namespace AgriYard
 
         private void LoadSelectedRate()
         {
+            if (txtDateDisplay != null)
+            {
+                txtDateDisplay.Text = DateTime.Today.ToString("dd MMM yyyy") + " (Today)";
+            }
+            if (litAdminTodayDate != null)
+            {
+                litAdminTodayDate.Text = DateTime.Today.ToString("dd MMM yyyy");
+            }
+
             if (ddlSelectCrop.Items.Count == 0) return;
 
             string masterYard = ddlMasterYardSelector.SelectedValue;

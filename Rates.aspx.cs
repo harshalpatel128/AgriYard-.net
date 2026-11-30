@@ -15,6 +15,7 @@ namespace AgriYard
     public partial class Rates : Page
     {
         // Controls declared in Rates.aspx
+        protected Literal litRatesTodayDate;
         protected HyperLink lnkYardAll;
         protected Repeater rptYardPills;
         protected TextBox txtRatesSearch;
@@ -31,6 +32,11 @@ namespace AgriYard
 
             if (!IsPostBack)
             {
+                if (litRatesTodayDate != null)
+                {
+                    litRatesTodayDate.Text = DateTime.Today.ToString("dd MMM yyyy");
+                }
+
                 BindYardPills();
                 BindMarketRates();
             }

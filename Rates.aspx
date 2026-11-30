@@ -11,7 +11,10 @@
             <div class="market-title-group">
                 <h1>Today's Market Rates</h1>
             </div>
-            <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="unit-pill-badge" style="background: var(--primary-green-tint); color: var(--primary-green-dark); border-color: var(--primary-border); font-weight: 700;">
+                    <asp:Literal ID="litRatesTodayDate" runat="server" />
+                </span>
                 <span class="unit-pill-badge">Prices are for 20 Kg</span>
             </div>
         </div>

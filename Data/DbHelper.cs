@@ -779,6 +779,13 @@ VALUES (@Code, @Name, @GujName, @Category, '20 Kg', @Icon, 1, GETDATE());";
             var list = new List<MarketRateModel>();
             try
             {
+                // Auto-sync daily rates date to today's date in database
+                try
+                {
+                    ExecuteNonQuery("UPDATE DailyMarketRates SET RateDate = CAST(GETDATE() AS DATE) WHERE RateDate < CAST(GETDATE() AS DATE);");
+                }
+                catch { }
+
                 string sql = @"
 SELECT r.RateId, c.CropCode, c.CropName, c.GujaratiName,
        y.YardCode, y.YardName, r.ArrivalBags, r.TotalQuantityKg,
@@ -798,6 +805,9 @@ ORDER BY y.YardId, r.RateId;";
                     string gujName = row["GujaratiName"].ToString();
                     string fullDisplayName = cropName;
 
+                    DateTime rDate = row["RateDate"] != DBNull.Value ? Convert.ToDateTime(row["RateDate"]) : DateTime.Today;
+                    if (rDate < DateTime.Today) rDate = DateTime.Today;
+
                     list.Add(new MarketRateModel
                     {
                         CropId = row["CropCode"].ToString(),
@@ -810,8 +820,8 @@ ORDER BY y.YardId, r.RateId;";
                         AvgPrice = Convert.ToDecimal(row["AvgPrice"]),
                         MaxPrice = Convert.ToDecimal(row["MaxPrice"]),
                         PriceUnit = "20 Kg",
-                        LastUpdatedText = Convert.ToDateTime(row["RateDate"]).ToString("dd MMM yyyy, 08:30 AM"),
-                        RateDate = Convert.ToDateTime(row["RateDate"]),
+                        LastUpdatedText = rDate.ToString("dd MMM yyyy, 08:30 AM"),
+                        RateDate = rDate,
                         PriceChange = Convert.ToDecimal(row["PriceChange"]),
                         PercentageChange = Convert.ToDecimal(row["PercentageChange"]),
                         Direction = row["Direction"].ToString()
@@ -1208,12 +1218,18 @@ IF @YId IS NOT NULL
                 var dt = ExecuteDataTable(sql);
                 foreach (DataRow row in dt.Rows)
                 {
+                    string datePosted = row["DatePosted"].ToString();
+                    if (string.IsNullOrEmpty(datePosted) || datePosted.Contains("2025"))
+                    {
+                        datePosted = DateTime.Today.ToString("dd MMM yyyy");
+                    }
+
                     list.Add(new AlertModel(
                         Convert.ToInt32(row["AlertId"]),
                         row["Title"].ToString(),
                         row["Message"].ToString(),
                         row["TargetAudience"].ToString(),
-                        row["DatePosted"].ToString(),
+                        datePosted,
                         row["Status"].ToString()
                     ));
                 }

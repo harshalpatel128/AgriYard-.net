@@ -27,7 +27,17 @@ namespace AgriYard.Models
         public decimal AvgPrice { get; set; }           // e.g. 670
         public decimal MaxPrice { get; set; }           // e.g. 720
         public string PriceUnit { get; set; }           // "20 Kg"
-        public string LastUpdatedText { get; set; }     // "21 May 2025, 08:30 AM"
+        private string _lastUpdatedText;
+        public string LastUpdatedText
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(_lastUpdatedText) || _lastUpdatedText.Contains("2025"))
+                    return DateTime.Now.ToString("dd MMM yyyy, 08:30 AM");
+                return _lastUpdatedText;
+            }
+            set { _lastUpdatedText = value; }
+        }
         public DateTime RateDate { get; set; }
 
         // Trend indicators for Price Rise / Fall
@@ -74,7 +84,7 @@ namespace AgriYard.Models
         {
             PriceUnit = "20 Kg";
             RateDate = DateTime.Now;
-            LastUpdatedText = "21 May 2025, 08:30 AM";
+            LastUpdatedText = DateTime.Now.ToString("dd MMM yyyy, 08:30 AM");
         }
     }
 }

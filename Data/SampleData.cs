@@ -404,10 +404,10 @@ _shops = new List<ShopModel>
             {
                 new AlertModel(1, "Cotton Arrival Spike at Rajkot Yard",
                     "Heavy arrival of fresh Kapas recorded this morning. Sellers advised to plan transit accordingly.",
-                    "All Farmers & Traders", "21 May 2025", "Active"),
+                    "All Farmers & Traders", DateTime.Today.ToString("dd MMM yyyy"), "Active"),
                 new AlertModel(2, "Monsoon APMC Holiday Notice",
                     "Marketing yards will observe market holiday on coming Monday for routine yard sanitation.",
-                    "All", "19 May 2025", "Active")
+                    "All", DateTime.Today.AddDays(-2).ToString("dd MMM yyyy"), "Active")
             };
         }
 

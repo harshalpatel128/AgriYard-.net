@@ -26,7 +26,7 @@
                 </h1>
             </div>
             <div style="font-size: 13.5px; color: #687968;">
-                Last Updated: <asp:Literal ID="litLastUpdated" runat="server">21 May 2025, 08:30 AM</asp:Literal>
+                Last Updated: <asp:Literal ID="litLastUpdated" runat="server">Today, 08:30 AM</asp:Literal>
             </div>
         </div>
 

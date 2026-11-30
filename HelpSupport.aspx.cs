@@ -39,7 +39,7 @@ namespace AgriYard
                 int userId = Session["UserId"] != null ? Convert.ToInt32(Session["UserId"]) : 1;
                 var user = DbHelper.GetUserById(userId) ?? SampleData.CurrentUser;
                 string fullName = user != null ? user.FullName : "Harshal Dobariya";
-                string phone = user != null ? user.MobileNumber : "9876543210";
+                string phone = user != null ? user.MobileNumber : "8238930700";
 
                 int ticketId = DbHelper.SubmitSupportRequest(fullName, phone, title, desc);
 

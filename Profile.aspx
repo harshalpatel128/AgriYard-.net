@@ -26,7 +26,7 @@
                     </span>
                 </div>
 
-                <p class="profile-user-phone"><asp:Literal ID="litProfilePhone" runat="server">9876543210</asp:Literal></p>
+                <p class="profile-user-phone"><asp:Literal ID="litProfilePhone" runat="server">8238930700</asp:Literal></p>
                 <p class="profile-user-email"><asp:Literal ID="litProfileEmail" runat="server">harshal.dobariya@example.com</asp:Literal></p>
 
                 <%-- Profile Navigation Links --%>

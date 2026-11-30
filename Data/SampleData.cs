@@ -17,7 +17,7 @@ namespace AgriYard.Data
         // --------------------------------------------------------------------
         // STATIC COLLECTIONS & DYNAMIC DATABASE-BACKED SETTINGS
         // --------------------------------------------------------------------
-        private static string _helplineNumber = "+91 9624042246";
+        private static string _helplineNumber = "+91 8238930700";
         private static string _supportEmail = "support@agriyard.com";
         private static string _appVersion = "v1.0.0";
         private static string _adminPassword = "H@rsh@l12";
@@ -59,7 +59,7 @@ namespace AgriYard.Data
         static SampleData()
         {
             DefaultYard = "Rajkot Marketing Yard";
-            CurrentUser = DbHelper.GetUserById(1) ?? new UserModel(1, "Harshal Dobariya", "harshal.dobariya@example.com", "9876543210", "Farmer", "Active", "Junagadh, Gujarat");
+            CurrentUser = DbHelper.GetUserById(1) ?? new UserModel(1, "Harshal Dobariya", "harshal.dobariya@example.com", "8238930700", "Farmer", "Active", "Junagadh, Gujarat");
             InitializeData();
         }
 
@@ -395,7 +395,7 @@ _shops = new List<ShopModel>
             // 8. Registered App Users (Master Admin)
             _users = new List<UserModel>
             {
-                new UserModel(1, "Harshal Dobariya", "hdobariya343@rku.ac.in", "+91 98765 43210", "Admin", "Active", "Junagadh, Gujarat", "H@rsh@l12")
+                new UserModel(1, "Harshal Dobariya", "hdobariya343@rku.ac.in", "+91 82389 30700", "Admin", "Active", "Junagadh, Gujarat", "H@rsh@l12")
             };
 
             // 9. Broadcast Alerts (Page 19 of PDF)

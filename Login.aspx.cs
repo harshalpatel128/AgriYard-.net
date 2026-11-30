@@ -53,6 +53,7 @@ namespace AgriYard
                                          identifier.Equals("admin", StringComparison.OrdinalIgnoreCase) ||
                                          identifier.Equals("admin@agriyard.com", StringComparison.OrdinalIgnoreCase) ||
                                          identifier.Equals("harshal dobariya", StringComparison.OrdinalIgnoreCase) ||
+                                         cleanId.Equals("8238930700") ||
                                          cleanId.Equals("9876543210");
 
                 if (isAdminIdentifier)
@@ -78,9 +79,9 @@ namespace AgriYard
                     Session["UserRole"] = "Admin";
                     Session["IsAdmin"] = true;
                     Session["UserEmail"] = "hdobariya343@rku.ac.in";
-                    Session["UserPhone"] = "+91 98765 43210";
+                    Session["UserPhone"] = "+91 82389 30700";
 
-                    AgriYard.Data.SampleData.CurrentUser = adminUser ?? new AgriYard.Models.UserModel(adminId, "Harshal Dobariya", "hdobariya343@rku.ac.in", "+91 98765 43210", "Admin", "Active", "Junagadh, Gujarat", "H@rsh@l12");
+                    AgriYard.Data.SampleData.CurrentUser = adminUser ?? new AgriYard.Models.UserModel(adminId, "Harshal Dobariya", "hdobariya343@rku.ac.in", "+91 82389 30700", "Admin", "Active", "Junagadh, Gujarat", "H@rsh@l12");
 
                     Response.Redirect("~/AdminDashboard.aspx");
                     return;

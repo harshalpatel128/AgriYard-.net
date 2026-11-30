@@ -46,13 +46,13 @@ DECLARE @AdminId INT = (SELECT TOP 1 UserId FROM Users WHERE Email = 'hdobariya3
 IF @AdminId IS NULL
 BEGIN
     INSERT INTO Users (FullName, Email, MobileNumber, PasswordHash, Status, CityLocation, CreatedAt, UpdatedAt)
-    VALUES (N'Harshal Dobariya', 'hdobariya343@rku.ac.in', '+91 98765 43210', 'H@rsh@l12', 'Active', N'Junagadh, Gujarat', GETDATE(), GETDATE());
+    VALUES (N'Harshal Dobariya', 'hdobariya343@rku.ac.in', '+91 82389 30700', 'H@rsh@l12', 'Active', N'Junagadh, Gujarat', GETDATE(), GETDATE());
     SET @AdminId = SCOPE_IDENTITY();
 END
 ELSE
 BEGIN
     UPDATE Users
-    SET FullName = N'Harshal Dobariya', PasswordHash = 'H@rsh@l12', Status = 'Active', UpdatedAt = GETDATE()
+    SET FullName = N'Harshal Dobariya', MobileNumber = '+91 82389 30700', PasswordHash = 'H@rsh@l12', Status = 'Active', UpdatedAt = GETDATE()
     WHERE UserId = @AdminId;
 END
 

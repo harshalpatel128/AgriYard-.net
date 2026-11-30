@@ -66,7 +66,7 @@
 }
 
 .dash-search-input:focus {
-    border-color: #2e7d32;
+    border-color: var(--primary-green);
     box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
 }
 
@@ -81,7 +81,7 @@
 .section-heading-green {
     font-size: 20px;
     font-weight: 700;
-    color: #1b5e20;
+    color: var(--primary-green-dark);
     margin-bottom: 16px;
 }
 
@@ -159,7 +159,7 @@
 .trend-card-title-gain {
     font-size: 18px;
     font-weight: 800;
-    color: #1b5e20;
+    color: var(--primary-green-dark);
     margin-bottom: 2px;
 }
 
@@ -207,8 +207,8 @@
     width: 24px;
     height: 24px;
     border-radius: 6px;
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: var(--primary-green-tint);
+    color: var(--primary-green);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -244,7 +244,7 @@
 .trend-gain-tag {
     font-size: 13px;
     font-weight: 600;
-    color: #2e7d32;
+    color: var(--primary-green);
     white-space: nowrap;
 }
 

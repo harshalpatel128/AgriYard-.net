@@ -25,7 +25,7 @@
 }
 
 .market-title-group h1.rise-title {
-    color: #1b5e20;
+    color: var(--primary-green-dark);
 }
 
 .market-title-group h1.fall-title {
@@ -109,7 +109,7 @@
 
 .gain-cell {
     font-weight: 700;
-    color: #2e7d32;
+    color: var(--primary-green);
 }
 
 .loss-cell {
@@ -144,7 +144,7 @@
 .search-results-count {
     font-size: 14px;
     font-weight: 600;
-    color: #2e7d32;
+    color: var(--primary-green);
 }
 
 .search-card-list {
@@ -170,7 +170,7 @@
 .search-result-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    border-color: #2e7d32;
+    border-color: var(--primary-green);
 }
 
 .search-card-left {
@@ -266,16 +266,16 @@
 
 .yard-pill-btn:hover {
     background-color: #edf5ed;
-    border-color: #a5d6a7;
-    color: #1b5e20;
+    border-color: var(--primary-border);
+    color: var(--primary-green-dark);
     text-decoration: none;
 }
 
 .yard-pill-btn.active {
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
     color: #ffffff;
-    border-color: #2e7d32;
-    box-shadow: 0 2px 6px rgba(46, 125, 50, 0.25);
+    border-color: var(--primary-green);
+    box-shadow: 0 2px 6px var(--primary-shadow);
 }
    Custom checkboxes, radio controls, and apply filter buttons
    ========================================================================== */
@@ -357,7 +357,7 @@
 
 .filter-option-row input[type="radio"]:checked + .custom-radio-indicator,
 .filter-label-row input[type="radio"]:checked + .custom-radio-indicator {
-    border-color: #2e7d32;
+    border-color: var(--primary-green);
     border-width: 2.5px;
 }
 
@@ -367,7 +367,7 @@
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
 }
 
 /* Custom Checkbox Indicator */
@@ -386,8 +386,8 @@
 
 .filter-option-row input[type="checkbox"]:checked + .custom-checkbox-indicator,
 .filter-label-row input[type="checkbox"]:checked + .custom-checkbox-indicator {
-    background-color: #2e7d32;
-    border-color: #2e7d32;
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
 }
 
 .filter-option-row input[type="checkbox"]:checked + .custom-checkbox-indicator::after,
@@ -435,7 +435,7 @@
 }
 
 .btn-apply-green {
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
     border: none;
     color: #ffffff;
     font-weight: 700;
@@ -522,8 +522,8 @@
 }
 
 .price-highlight-card.avg-box {
-    background-color: #e8f5e9;
-    border: 1px solid #c8e6c9;
+    background-color: var(--primary-green-tint);
+    border: 1px solid var(--primary-border);
 }
 
 .price-highlight-card.max-box {
@@ -538,7 +538,7 @@
 }
 
 .min-box .price-box-label { color: #f57f17; }
-.avg-box .price-box-label { color: #2e7d32; }
+.avg-box .price-box-label { color: var(--primary-green); }
 .max-box .price-box-label { color: #1976d2; }
 
 .price-box-amount {
@@ -547,7 +547,7 @@
 }
 
 .min-box .price-box-amount { color: #e65100; }
-.avg-box .price-box-amount { color: #1b5e20; }
+.avg-box .price-box-amount { color: var(--primary-green-dark); }
 .max-box .price-box-amount { color: #0d47a1; }
 
 /* 7-Day Trend Chart Container (Page 10) */
@@ -597,7 +597,7 @@
     border-radius: 50%;
 }
 
-.dot-min { background-color: #2e7d32; }
+.dot-min { background-color: var(--primary-green); }
 .dot-avg { background-color: #555555; }
 .dot-max { background-color: #2196f3; }
 
@@ -626,7 +626,7 @@
 .shop-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    border-color: #2e7d32;
+    border-color: var(--primary-green);
 }
 
 .shop-card-left {
@@ -639,8 +639,8 @@
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: var(--primary-green-tint);
+    color: var(--primary-green);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -664,7 +664,7 @@
     height: 36px;
     border-radius: 50%;
     background-color: #f2f7f2;
-    color: #2e7d32;
+    color: var(--primary-green);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -673,7 +673,7 @@
 }
 
 .shop-call-btn:hover {
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
     color: #ffffff;
 }
 
@@ -693,7 +693,7 @@
 
 .profile-green-banner {
     height: 120px;
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
     position: relative;
     display: flex;
     justify-content: center;
@@ -767,8 +767,8 @@
 
 .profile-menu-item:hover {
     background-color: #f7faf7;
-    border-color: #2e7d32;
-    color: #1b5e20;
+    border-color: var(--primary-green);
+    color: var(--primary-green-dark);
 }
 
 .profile-item-left {
@@ -828,8 +828,8 @@
     width: 36px;
     height: 36px;
     border-radius: 8px;
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: var(--primary-green-tint);
+    color: var(--primary-green);
     display: flex;
     align-items: center;
     justify-content: center;

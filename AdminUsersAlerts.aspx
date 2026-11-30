@@ -39,10 +39,10 @@
         </div>
 
         <%-- Expandable Add New Admin Form --%>
-        <asp:Panel ID="pnlAddAdminForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1.5px solid #2e7d32; border-radius: 12px; padding: 22px; margin-bottom: 24px; margin-top: 16px;">
+        <asp:Panel ID="pnlAddAdminForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1.5px solid var(--primary-green); border-radius: 12px; padding: 22px; margin-bottom: 24px; margin-top: 16px;">
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
-                <h4 style="font-size: 16px; font-weight: 700; color: #1b5e20; margin: 0;">Register New System Administrator</h4>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                <h4 style="font-size: 16px; font-weight: 700; color: var(--primary-green-dark); margin: 0;">Register New System Administrator</h4>
             </div>
 
             <asp:ValidationSummary 
@@ -128,7 +128,7 @@
 
         <%-- Expandable Broadcast Alert Form --%>
         <asp:Panel ID="pnlBroadcastForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1px solid #dbe6db; border-radius: 12px; padding: 20px; margin-bottom: 24px; margin-top: 16px;">
-            <h4 style="font-size: 16px; font-weight: 700; color: #1b5e20; margin-bottom: 14px;">Create Broadcast Announcement</h4>
+            <h4 style="font-size: 16px; font-weight: 700; color: var(--primary-green-dark); margin-bottom: 14px;">Create Broadcast Announcement</h4>
 
             <asp:ValidationSummary 
                 ID="valSummaryAlert" 
@@ -201,7 +201,7 @@
 
         <%-- Registered App Users Table (Matching Page 19 Table) --%>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; margin-top: 24px;">
-            <h3 style="font-size: 18px; font-weight: 700; color: #1b5e20; margin: 0;">Registered App Users</h3>
+            <h3 style="font-size: 18px; font-weight: 700; color: var(--primary-green-dark); margin: 0;">Registered App Users</h3>
             <span style="font-size: 13px; color: #607560; background: #eaf2ea; padding: 4px 14px; border-radius: 20px; font-weight: 700;"><asp:Literal ID="litUsersCount" runat="server">20</asp:Literal> active users</span>
         </div>
 
@@ -209,24 +209,24 @@
             <table class="agri-table" style="margin: 0; width: 100%;">
                 <thead>
                     <tr style="background: #eef6ee; border-bottom: 2px solid #d4e3d4;">
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px;">User Name</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px;">Email / Login</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px;">Mobile Number</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px;">Role</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px; text-align: center;">Status</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px;">User Name</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px;">Email / Login</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px;">Mobile Number</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px;">Role</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px; text-align: center;">Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     <asp:Repeater ID="rptRegisteredUsers" runat="server" OnItemCommand="rptRegisteredUsers_ItemCommand">
                         <ItemTemplate>
                             <tr style="border-bottom: 1px solid #eef3ee; transition: background 0.15s ease;">
-                                <td style="padding: 14px 18px; font-weight: 700; color: #1b5e20;">
+                                <td style="padding: 14px 18px; font-weight: 700; color: var(--primary-green-dark);">
                                     <%# Eval("FullName") %>
                                 </td>
-                                <td style="padding: 14px 18px; color: #2e7d32; font-family: monospace; font-size: 13.5px;"><%# Eval("Email") %></td>
+                                <td style="padding: 14px 18px; color: var(--primary-green); font-family: monospace; font-size: 13.5px;"><%# Eval("Email") %></td>
                                 <td style="padding: 14px 18px; color: #556b55; font-family: monospace; font-size: 13px;"><%# Eval("MobileNumber") %></td>
                                 <td style="padding: 14px 18px;">
-                                    <span style='display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background: <%# Eval("Role").ToString() == "Admin" ? "#e8f5e9" : (Eval("Role").ToString() == "Trader" ? "#e3f2fd" : (Eval("Role").ToString() == "Shop Owner" ? "#fff3e0" : "#f1f8e9")) %>; color: <%# Eval("Role").ToString() == "Admin" ? "#1b5e20" : (Eval("Role").ToString() == "Trader" ? "#1565c0" : (Eval("Role").ToString() == "Shop Owner" ? "#e65100" : "#2e7d32")) %>; border: 1px solid <%# Eval("Role").ToString() == "Admin" ? "#a5d6a7" : (Eval("Role").ToString() == "Trader" ? "#90caf9" : (Eval("Role").ToString() == "Shop Owner" ? "#ffcc80" : "#c8e6c9")) %>;'>
+                                    <span style='display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background: <%# Eval("Role").ToString() == "Admin" ? "var(--primary-green-tint)" : (Eval("Role").ToString() == "Trader" ? "#e3f2fd" : (Eval("Role").ToString() == "Shop Owner" ? "#fff3e0" : "#f1f8e9")) %>; color: <%# Eval("Role").ToString() == "Admin" ? "var(--primary-green-dark)" : (Eval("Role").ToString() == "Trader" ? "#1565c0" : (Eval("Role").ToString() == "Shop Owner" ? "#e65100" : "var(--primary-green)")) %>; border: 1px solid <%# Eval("Role").ToString() == "Admin" ? "var(--primary-border)" : (Eval("Role").ToString() == "Trader" ? "#90caf9" : (Eval("Role").ToString() == "Shop Owner" ? "#ffcc80" : "var(--primary-border)")) %>;'>
                                         <%# Eval("Role") %>
                                     </span>
                                 </td>
@@ -236,7 +236,7 @@
                                         runat="server" 
                                         CommandName="ToggleStatus" 
                                         CommandArgument='<%# Eval("UserId") %>'
-                                        Style='<%# "display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; background: " + (Eval("Status").ToString() == "Active" ? "#e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7;" : "#ffebee; color: #c62828; border: 1px solid #ef9a9a;") %>'
+                                        Style='<%# "display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; background: " + (Eval("Status").ToString() == "Active" ? "var(--primary-green-tint); color: var(--primary-green); border: 1px solid var(--primary-border);" : "#ffebee; color: #c62828; border: 1px solid #ef9a9a;") %>'
                                         ToolTip="Click to toggle Active / Blocked">
                                         <%# Eval("Status") %>
                                     </asp:LinkButton>
@@ -254,7 +254,7 @@
                 <h3 style="font-size: 18px; font-weight: 700; color: #1a271a; margin: 0;">
                     Live Broadcast Announcements (<asp:Literal ID="litAlertsCount" runat="server">0</asp:Literal>)
                 </h3>
-                <span style="font-size: 12px; color: #2e7d32; font-weight: 600;">Displayed to farmers on Home Dashboard</span>
+                <span style="font-size: 12px; color: var(--primary-green); font-weight: 600;">Displayed to farmers on Home Dashboard</span>
             </div>
 
             <asp:Repeater ID="rptActiveAlerts" runat="server" OnItemCommand="rptActiveAlerts_ItemCommand">
@@ -262,7 +262,7 @@
                     <div class="admin-item-row-card">
                         <div class="admin-item-left">
                             <div class="admin-item-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                                     <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                                 </svg>

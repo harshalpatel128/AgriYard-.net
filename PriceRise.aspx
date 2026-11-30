@@ -54,8 +54,8 @@
                                 <td>
                                     <div class="crop-cell">
                                         <span class="crop-icon-chip">
-                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
-                                                <path d="M2 22s5.5-1.5 8.5-5.5C13.5 12.5 15 7 15 7s-5.5 1.5-9.5 5.5C1.5 16.5 2 22 2 22z" fill="#e8f5e9"></path>
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+                                                <path d="M2 22s5.5-1.5 8.5-5.5C13.5 12.5 15 7 15 7s-5.5 1.5-9.5 5.5C1.5 16.5 2 22 2 22z" fill="var(--primary-green-tint)"></path>
                                                 <path d="M12 12l8-8"></path>
                                                 <path d="M17 4l3 3"></path>
                                             </svg>
@@ -64,11 +64,11 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span style="font-weight: 600; color: #1b5e20;"><%# Eval("YardName") %></span>
+                                    <span style="font-weight: 600; color: var(--primary-green-dark);"><%# Eval("YardName") %></span>
                                 </td>
                                 <td class="price-cell"><%# Eval("AvgPriceFormatted") %></td>
                                 <td class="gain-cell">
-                                    <svg width="10" height="10" viewBox="0 0 10 10" fill="#2e7d32" style="display:inline-block; vertical-align:middle; margin-right:4px;">
+                                    <svg width="10" height="10" viewBox="0 0 10 10" fill="var(--primary-green)" style="display:inline-block; vertical-align:middle; margin-right:4px;">
                                         <polygon points="5,1 9,8 1,8" />
                                     </svg>
                                     <%# Eval("ChangeFormatted") %>

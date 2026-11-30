@@ -9,7 +9,7 @@
     <div class="content-container">
         <div class="market-page-header">
             <div class="market-title-group">
-                <h1 style="color: #1b5e20;">Major APMC Marketing Yards</h1>
+                <h1 style="color: var(--primary-green-dark);">Major APMC Marketing Yards</h1>
                 <p class="market-subtitle">Premier agricultural commodity auction yards across Saurashtra &amp; Gujarat</p>
             </div>
         </div>

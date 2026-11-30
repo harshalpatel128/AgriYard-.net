@@ -161,6 +161,7 @@
     <Compile Include="Models\AlertModel.cs" />
     <Compile Include="Data\SampleData.cs" />
     <Compile Include="Data\DbHelper.cs" />
+    <Compile Include="Data\ThemeHelper.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="App_Data\AgriYard.mdf" />

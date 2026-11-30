@@ -11,8 +11,15 @@ namespace AgriYard
     {
         public string ActiveAdminKey { get; set; }
 
+        protected global::System.Web.UI.WebControls.Literal litDynamicAdminThemeCss;
+
         protected void Page_Init(object sender, EventArgs e)
         {
+            if (litDynamicAdminThemeCss != null)
+            {
+                litDynamicAdminThemeCss.Text = string.Format("<style id=\"dynamic-admin-theme-style\">{0}</style>", AgriYard.Data.ThemeHelper.GetDynamicThemeCss());
+            }
+
             // Security check: Only authenticated Admin can access any page using Admin.Master
             bool isAdmin = Session["IsAdmin"] != null && (bool)Session["IsAdmin"];
             if (!isAdmin)
@@ -23,6 +30,11 @@ namespace AgriYard
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (litDynamicAdminThemeCss != null && string.IsNullOrEmpty(litDynamicAdminThemeCss.Text))
+            {
+                litDynamicAdminThemeCss.Text = string.Format("<style id=\"dynamic-admin-theme-style\">{0}</style>", AgriYard.Data.ThemeHelper.GetDynamicThemeCss());
+            }
+
             if (string.IsNullOrEmpty(ActiveAdminKey))
             {
                 string path = Request.AppRelativeCurrentExecutionFilePath.ToLowerInvariant();

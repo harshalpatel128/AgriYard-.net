@@ -55,7 +55,7 @@
     </div>
 
     <%-- Master APMC Yard Command Center (Only One Master Yard Selector on Page) --%>
-    <div style="background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); border-radius: 16px; padding: 24px; margin-bottom: 24px; color: #ffffff; box-shadow: 0 8px 24px rgba(27, 94, 32, 0.25);">
+    <div style="background: linear-gradient(135deg, var(--primary-green-dark) 0%, var(--primary-green) 100%); border-radius: 16px; padding: 24px; margin-bottom: 24px; color: #ffffff; box-shadow: 0 8px 24px var(--primary-shadow);">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
             <div style="display: flex; align-items: center; gap: 14px;">
                 <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
@@ -63,12 +63,12 @@
                 </div>
                 <div>
                     <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: -0.3px;">🎯 Master APMC Yard Command Center</h2>
-                    <p style="margin: 4px 0 0; font-size: 13.5px; color: #e8f5e9; opacity: 0.95;">Select an APMC marketing yard below to synchronize and manage all its profile details, live market rates, and merchant shops in one place:</p>
+                    <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--primary-green-tint); opacity: 0.95;">Select an APMC marketing yard below to synchronize and manage all its profile details, live market rates, and merchant shops in one place:</p>
                 </div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px;">
                 <label style="margin: 0; font-weight: 700; font-size: 14px; color: #ffffff; white-space: nowrap;">Select APMC Yard:</label>
-                <asp:DropDownList ID="ddlMasterYardSelector" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlMasterYardSelector_SelectedIndexChanged" Style="width: 270px; height: 44px; font-weight: 700; font-size: 14.5px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: #1b5e20; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                <asp:DropDownList ID="ddlMasterYardSelector" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlMasterYardSelector_SelectedIndexChanged" Style="width: 270px; height: 44px; font-weight: 700; font-size: 14.5px; border-radius: 8px; border: 2px solid #ffffff; background: #ffffff; color: var(--primary-green-dark); box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
                 </asp:DropDownList>
             </div>
         </div>
@@ -86,8 +86,8 @@
                 <asp:Image ID="imgSelectedYardPreview" runat="server" Style="width: 110px; height: 75px; object-fit: cover; border-radius: 10px; border: 2px solid #e0ece0; box-shadow: 0 2px 8px rgba(0,0,0,0.06);" />
                 <div>
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
-                        <h3 class="admin-section-heading" style="margin: 0; font-size: 20px; color: #1b5e20;"><asp:Literal ID="litSelectedYardTitle" runat="server" /></h3>
-                        <span style="background: #e8f5e9; color: #2e7d32; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; border: 1px solid #c8e6c9;">APMC YARD</span>
+                        <h3 class="admin-section-heading" style="margin: 0; font-size: 20px; color: var(--primary-green-dark);"><asp:Literal ID="litSelectedYardTitle" runat="server" /></h3>
+                        <span style="background: var(--primary-green-tint); color: var(--primary-green); font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--primary-border);">APMC YARD</span>
                     </div>
                     <p style="font-size: 13.5px; color: #586e58; margin: 0;"><asp:Literal ID="litSelectedYardMeta" runat="server" /></p>
                 </div>
@@ -105,19 +105,19 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; background: #fbfdfb; border: 1px solid #e5ede5; border-radius: 12px; padding: 16px 20px;">
             <div>
                 <span style="font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: #607560; letter-spacing: 0.5px;">Address:</span>
-                <div style="font-size: 13.5px; font-weight: 600; color: #1b5e20; margin-top: 2px;"><asp:Literal ID="litSelectedYardAddress" runat="server" /></div>
+                <div style="font-size: 13.5px; font-weight: 600; color: var(--primary-green-dark); margin-top: 2px;"><asp:Literal ID="litSelectedYardAddress" runat="server" /></div>
             </div>
             <div>
                 <span style="font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: #607560; letter-spacing: 0.5px;">Helpline / Contact:</span>
-                <div style="font-size: 13.5px; font-weight: 700; color: #1b5e20; font-family: monospace; margin-top: 2px;"><asp:Literal ID="litSelectedYardContact" runat="server" /></div>
+                <div style="font-size: 13.5px; font-weight: 700; color: var(--primary-green-dark); font-family: monospace; margin-top: 2px;"><asp:Literal ID="litSelectedYardContact" runat="server" /></div>
             </div>
             <div>
                 <span style="font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: #607560; letter-spacing: 0.5px;">Established Year:</span>
-                <div style="font-size: 13.5px; font-weight: 600; color: #1b5e20; margin-top: 2px;"><asp:Literal ID="litSelectedYardEst" runat="server" /></div>
+                <div style="font-size: 13.5px; font-weight: 600; color: var(--primary-green-dark); margin-top: 2px;"><asp:Literal ID="litSelectedYardEst" runat="server" /></div>
             </div>
             <div>
                 <span style="font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: #607560; letter-spacing: 0.5px;">Registered Shops:</span>
-                <div style="font-size: 13.5px; font-weight: 700; color: #2e7d32; margin-top: 2px;"><asp:Literal ID="litSelectedYardShopsCount" runat="server" /></div>
+                <div style="font-size: 13.5px; font-weight: 700; color: var(--primary-green); margin-top: 2px;"><asp:Literal ID="litSelectedYardShopsCount" runat="server" /></div>
             </div>
         </div>
 
@@ -181,7 +181,7 @@
                 <p style="font-size: 13.5px; color: #607560; margin: 0;">Live arrival and price control for the selected marketing yard</p>
             </div>
             <div style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 13.5px; font-weight: 700; color: #1b5e20; background: #e8f5e9; padding: 6px 14px; border-radius: 20px; border: 1px solid #c8e6c9;">
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--primary-green-dark); background: var(--primary-green-tint); padding: 6px 14px; border-radius: 20px; border: 1px solid var(--primary-border);">
                     Active Yard: <asp:Literal ID="litRatesActiveYard" runat="server" />
                 </span>
                 <asp:DropDownList ID="ddlYardFilterRates" runat="server" Style="display: none;">
@@ -214,12 +214,12 @@
                         <ItemTemplate>
                             <tr>
                                 <td>
-                                    <strong style="color: #1b5e20;"><%# Eval("CropDisplayName") %></strong>
+                                    <strong style="color: var(--primary-green-dark);"><%# Eval("CropDisplayName") %></strong>
                                 </td>
                                 <td><%# Eval("YardName") %></td>
                                 <td><strong><%# Eval("ArrivalBags", "{0:N0}") %></strong> bags</td>
                                 <td>&#8377;<%# Eval("MinPrice", "{0:N0}") %></td>
-                                <td><strong style="color: #2e7d32;">&#8377;<%# Eval("AvgPrice", "{0:N0}") %></strong></td>
+                                <td><strong style="color: var(--primary-green);">&#8377;<%# Eval("AvgPrice", "{0:N0}") %></strong></td>
                                 <td>&#8377;<%# Eval("MaxPrice", "{0:N0}") %></td>
                                 <td>
                                     <span class='<%# Eval("Direction").ToString() == "Rise" ? "trend-gain-tag" : "trend-loss-tag" %>'>
@@ -244,7 +244,7 @@
             <asp:Button ID="btnToggleAddCropToYard" runat="server" Text="+ Add Another Crop to this Yard" CssClass="btn btn-outline" Style="font-size: 13.5px; padding: 8px 16px;" OnClick="btnToggleAddCropToYard_Click" />
             
             <asp:Panel ID="pnlAddCropToYard" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1.5px solid #dbe6db; border-radius: 12px; padding: 20px; margin-top: 16px;">
-                <h4 style="font-size: 15px; font-weight: 700; color: #1b5e20; margin-bottom: 14px;">Add Crop Rate to <asp:Literal ID="litAddCropYardName" runat="server" /></h4>
+                <h4 style="font-size: 15px; font-weight: 700; color: var(--primary-green-dark); margin-bottom: 14px;">Add Crop Rate to <asp:Literal ID="litAddCropYardName" runat="server" /></h4>
                 <div class="admin-fields-row" style="margin-bottom: 14px;">
                     <div class="form-group">
                         <label class="form-label">Crop English Name</label>
@@ -537,9 +537,9 @@
         </asp:Panel>
 
         <%-- Add New Shop Form Panel --%>
-        <asp:Panel ID="pnlAddShopForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1.5px solid #c8e6c9; border-radius: 12px; padding: 22px; margin-bottom: 24px;">
+        <asp:Panel ID="pnlAddShopForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1.5px solid var(--primary-border); border-radius: 12px; padding: 22px; margin-bottom: 24px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h4 style="font-size: 15px; font-weight: 700; color: #1b5e20; margin: 0;">+ Register New APMC Merchant Shop</h4>
+                <h4 style="font-size: 15px; font-weight: 700; color: var(--primary-green-dark); margin: 0;">+ Register New APMC Merchant Shop</h4>
                 <asp:LinkButton ID="btnCloseAddShop" runat="server" OnClick="btnToggleAddShopForm_Click" Style="color: #607560; font-size: 16px; text-decoration: none;">✕</asp:LinkButton>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 16px;">
@@ -574,7 +574,7 @@
 
         <%-- Existing Yard Shops List --%>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <h4 style="font-size: 15px; font-weight: 700; color: #1b5e20; margin: 0;">Active APMC Yard Shops</h4>
+            <h4 style="font-size: 15px; font-weight: 700; color: var(--primary-green-dark); margin: 0;">Active APMC Yard Shops</h4>
             <span style="font-size: 13px; color: #607560; background: #eaf2ea; padding: 4px 12px; border-radius: 20px; font-weight: 600;"><asp:Literal ID="litShopsCount" runat="server" /> shops listed</span>
         </div>
 
@@ -582,26 +582,26 @@
             <table class="agri-table" style="margin: 0; width: 100%;">
                 <thead>
                     <tr style="background: #eef6ee; border-bottom: 2px solid #d4e3d4;">
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px;">Yard</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px;">Shop #</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px;">Firm Name</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px;">Owner</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px;">Phone</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px; text-align: center;">Status</th>
-                        <th style="padding: 14px 18px; color: #1b5e20; font-weight: 700; font-size: 13px; text-align: right;">Action</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px;">Yard</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px;">Shop #</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px;">Firm Name</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px;">Owner</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px;">Phone</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px; text-align: center;">Status</th>
+                        <th style="padding: 14px 18px; color: var(--primary-green-dark); font-weight: 700; font-size: 13px; text-align: right;">Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     <asp:Repeater ID="rptAdminShops" runat="server" OnItemCommand="rptAdminShops_ItemCommand">
                         <ItemTemplate>
                             <tr style="border-bottom: 1px solid #eef3ee; transition: background 0.15s ease;">
-                                <td style="padding: 14px 18px;"><strong style="color: #1b5e20;"><%# Eval("AssociatedYard") %></strong></td>
+                                <td style="padding: 14px 18px;"><strong style="color: var(--primary-green-dark);"><%# Eval("AssociatedYard") %></strong></td>
                                 <td style="padding: 14px 18px;"><span style="display: inline-block; padding: 2px 8px; background: #f0f4f0; border-radius: 6px; font-weight: 600; font-size: 13px;"><%# Eval("ShopNumber") %></span></td>
                                 <td style="padding: 14px 18px;"><strong><%# Eval("ShopName") %></strong></td>
                                 <td style="padding: 14px 18px; color: #445944;"><%# Eval("OwnerName") %></td>
                                 <td style="padding: 14px 18px; color: #556b55; font-family: monospace; font-size: 13px;"><%# Eval("ContactNumber") %></td>
                                 <td style="padding: 14px 18px; text-align: center;">
-                                    <span style='display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background: <%# Eval("Status").ToString() == "Active" ? "#e8f5e9" : "#ffebee" %>; color: <%# Eval("Status").ToString() == "Active" ? "#2e7d32" : "#c62828" %>; border: 1px solid <%# Eval("Status").ToString() == "Active" ? "#a5d6a7" : "#ef9a9a" %>;'>
+                                    <span style='display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background: <%# Eval("Status").ToString() == "Active" ? "var(--primary-green-tint)" : "#ffebee" %>; color: <%# Eval("Status").ToString() == "Active" ? "var(--primary-green)" : "#c62828" %>; border: 1px solid <%# Eval("Status").ToString() == "Active" ? "var(--primary-border)" : "#ef9a9a" %>;'>
                                         <%# Eval("Status") %>
                                     </span>
                                 </td>

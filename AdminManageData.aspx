@@ -52,7 +52,7 @@
 
             <%-- Expandable Add Yard Form with Validators --%>
             <asp:Panel ID="pnlAddYardForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1px solid #dbe6db; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-                <h4 style="font-size: 16px; font-weight: 700; color: #1b5e20; margin-bottom: 14px;">Add New APMC Yard</h4>
+                <h4 style="font-size: 16px; font-weight: 700; color: var(--primary-green-dark); margin-bottom: 14px;">Add New APMC Yard</h4>
 
                 <asp:ValidationSummary 
                     ID="valSummaryNewYard" 
@@ -141,7 +141,7 @@
 
                 <%-- Yard Image Upload from PC/Mobile, URL and Presets Selection --%>
                 <div class="form-group" style="margin-bottom: 16px; background-color: #ffffff; padding: 16px; border: 1px solid #dbe6db; border-radius: 10px;">
-                    <label class="form-label" style="font-size: 14px; color: #1b5e20;">
+                    <label class="form-label" style="font-size: 14px; color: var(--primary-green-dark);">
                         &#128247; Choose Image from PC / Mobile (Upload File):
                     </label>
                     <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
@@ -151,9 +151,9 @@
 
                     <%-- Live Preview of Image --%>
                     <div id="divYardPreview" style="margin-top: 12px; display: flex; align-items: center; gap: 14px;">
-                        <img id="imgYardPreview" src="/Images/yard_rajkot.jpg" alt="Preview" style="width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid #2e7d32; box-shadow: 0 2px 8px rgba(0,0,0,0.08);" />
+                        <img id="imgYardPreview" src="/Images/yard_rajkot.jpg" alt="Preview" style="width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid var(--primary-green); box-shadow: 0 2px 8px rgba(0,0,0,0.08);" />
                         <div>
-                            <span style="font-size: 12px; font-weight: 700; color: #1b5e20; display: block;">Selected Image Preview</span>
+                            <span style="font-size: 12px; font-weight: 700; color: var(--primary-green-dark); display: block;">Selected Image Preview</span>
                             <asp:Literal ID="litCurrentImgPath" runat="server"></asp:Literal>
                         </div>
                     </div>
@@ -204,7 +204,7 @@
                         <div class="admin-item-left" style="display: flex; align-items: center; gap: 16px;">
                             <img src='<%# ResolveUrl(Eval("ImageUrl").ToString()) %>' alt='<%# Eval("YardName") %>' style="width: 76px; height: 52px; border-radius: 8px; object-fit: cover; border: 1.5px solid #d8e5d8;" onerror="this.src='/Images/yard_rajkot.jpg';" />
                             <div>
-                                <h4 class="admin-item-name" style="font-size: 16px; font-weight: 700; color: #1b5e20; margin-bottom: 3px;"><%# Eval("YardName") %></h4>
+                                <h4 class="admin-item-name" style="font-size: 16px; font-weight: 700; color: var(--primary-green-dark); margin-bottom: 3px;"><%# Eval("YardName") %></h4>
                                 <p class="admin-item-meta" style="font-size: 13px; color: #607560; margin: 0;">
                                     <strong><%# Eval("TotalShops") %></strong> &bull; <%# Eval("Location") %> &bull; Est. <%# Eval("EstablishedYear") %>
                                 </p>
@@ -252,7 +252,7 @@
 
             <%-- Expandable Add Crop Form --%>
             <asp:Panel ID="pnlAddCropForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1px solid #dbe6db; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-                <h4 style="font-size: 16px; font-weight: 700; color: #1b5e20; margin-bottom: 14px;">Add New Agricultural Crop</h4>
+                <h4 style="font-size: 16px; font-weight: 700; color: var(--primary-green-dark); margin-bottom: 14px;">Add New Agricultural Crop</h4>
                 <div class="admin-fields-row">
                     <div class="form-group">
                         <label class="form-label">Crop English Name</label>
@@ -284,8 +284,8 @@
                     <div class="admin-item-row-card">
                         <div class="admin-item-left">
                             <div class="admin-item-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M2 22s5.5-1.5 8.5-5.5C13.5 12.5 15 7 15 7s-5.5 1.5-9.5 5.5C1.5 16.5 2 22 2 22z" fill="#e8f5e9"></path>
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 22s5.5-1.5 8.5-5.5C13.5 12.5 15 7 15 7s-5.5 1.5-9.5 5.5C1.5 16.5 2 22 2 22z" fill="var(--primary-green-tint)"></path>
                                     <path d="M12 12l8-8"></path>
                                     <path d="M17 4l3 3"></path>
                                 </svg>
@@ -313,18 +313,18 @@
         <%-- 3. TAB CONTENT: SHOPS --%>
         <asp:Panel ID="pnlShopsTab" runat="server" Visible="false">
             <%-- Step 1: Select Yard First --%>
-            <div style="background: linear-gradient(135deg, #f4fbf4 0%, #e8f5e9 100%); border: 1.5px solid #a5d6a7; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+            <div style="background: linear-gradient(135deg, #f4fbf4 0%, var(--primary-green-tint) 100%); border: 1.5px solid var(--primary-border); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 40px; height: 40px; border-radius: 8px; background: #2e7d32; display: flex; align-items: center; justify-content: center; color: white;">
+                    <div style="width: 40px; height: 40px; border-radius: 8px; background: var(--primary-green); display: flex; align-items: center; justify-content: center; color: white;">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                     </div>
                     <div>
-                        <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: #2e7d32;">Step 1: Select APMC Yard</div>
-                        <div style="font-size: 14px; font-weight: 600; color: #1b5e20;">Choose a marketing yard to view &amp; manage shops:</div>
+                        <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--primary-green);">Step 1: Select APMC Yard</div>
+                        <div style="font-size: 14px; font-weight: 600; color: var(--primary-green-dark);">Choose a marketing yard to view &amp; manage shops:</div>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <asp:DropDownList ID="ddlManageShopsYardFilter" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlManageShopsYardFilter_SelectedIndexChanged" Style="width: 250px; height: 42px; font-weight: 700; border: 2px solid #2e7d32; border-radius: 8px; color: #1b5e20;">
+                    <asp:DropDownList ID="ddlManageShopsYardFilter" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlManageShopsYardFilter_SelectedIndexChanged" Style="width: 250px; height: 42px; font-weight: 700; border: 2px solid var(--primary-green); border-radius: 8px; color: var(--primary-green-dark);">
                     </asp:DropDownList>
                     <asp:Button ID="btnToggleAddShop" runat="server" Text="+ Add Shop" CssClass="btn btn-primary" OnClick="btnToggleAddShop_Click" Style="height: 42px; padding: 0 18px;" />
                 </div>
@@ -373,8 +373,8 @@
             </asp:Panel>
 
             <%-- Expandable Add Shop Form --%>
-            <asp:Panel ID="pnlAddShopForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1.5px solid #c8e6c9; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-                <h4 style="font-size: 16px; font-weight: 700; color: #1b5e20; margin-bottom: 14px;">+ Register New Commission Shop</h4>
+            <asp:Panel ID="pnlAddShopForm" runat="server" Visible="false" Style="background-color: #f7faf7; border: 1.5px solid var(--primary-border); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                <h4 style="font-size: 16px; font-weight: 700; color: var(--primary-green-dark); margin-bottom: 14px;">+ Register New Commission Shop</h4>
                 <div class="admin-fields-row" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
                     <div class="form-group">
                         <label class="form-label">Associated Yard</label>
@@ -409,14 +409,14 @@
                     <div class="admin-item-row-card">
                         <div class="admin-item-left">
                             <div class="admin-item-icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                                     <polyline points="9 22 9 12 15 12 15 22"></polyline>
                                 </svg>
                             </div>
                             <div>
                                 <h4 class="admin-item-name">
-                                    <span style="display: inline-block; background: #e8f5e9; color: #2e7d32; font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 12px; margin-right: 6px;">#<%# Eval("ShopNumber") %></span>
+                                    <span style="display: inline-block; background: var(--primary-green-tint); color: var(--primary-green); font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 12px; margin-right: 6px;">#<%# Eval("ShopNumber") %></span>
                                     <%# Eval("ShopName") %>
                                 </h4>
                                 <p class="admin-item-meta"><%# Eval("AssociatedYard") %> &bull; Owner: <strong><%# Eval("OwnerName") %></strong> &bull; Phone: <%# Eval("ContactNumber") %></p>

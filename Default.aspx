@@ -21,7 +21,7 @@
         <%-- Broadcast Announcement Banner (from Admin) --%>
         <asp:Panel ID="pnlBroadcastBanner" runat="server" Visible="false" CssClass="broadcast-announcement-banner">
             <div class="broadcast-banner-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                     <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                 </svg>
@@ -87,7 +87,7 @@
                             <div class="trend-item-row">
                                 <div class="trend-item-left">
                                     <span class="trend-arrow-badge-up">
-                                        <svg width="10" height="10" viewBox="0 0 10 10" fill="#2e7d32" style="display:block;">
+                                        <svg width="10" height="10" viewBox="0 0 10 10" fill="var(--primary-green)" style="display:block;">
                                             <polygon points="5,1 9,8 1,8" />
                                         </svg>
                                     </span>

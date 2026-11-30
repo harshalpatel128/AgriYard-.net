@@ -267,7 +267,7 @@ a:hover {
 .btn-primary:hover {
     background-color: var(--primary-green-dark);
     border-color: var(--primary-green-dark);
-    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+    box-shadow: 0 4px 12px var(--primary-shadow);
 }
 
 /* Secondary / Outline Button */
@@ -445,8 +445,8 @@ a:hover {
     align-items: flex-start;
     gap: 16px;
     background: #f0f7f0;
-    border: 1px solid #c8e6c9;
-    border-left: 5px solid #2e7d32;
+    border: 1px solid var(--primary-border);
+    border-left: 5px solid var(--primary-green);
     border-radius: 14px;
     padding: 16px 22px;
     margin-bottom: 28px;
@@ -456,7 +456,7 @@ a:hover {
 .broadcast-banner-icon {
     flex-shrink: 0;
     margin-top: 2px;
-    background-color: #e8f5e9;
+    background-color: var(--primary-green-tint);
     width: 38px;
     height: 38px;
     border-radius: 10px;
@@ -472,7 +472,7 @@ a:hover {
 .broadcast-banner-title {
     font-size: 15.5px;
     font-weight: 700;
-    color: #1b5e20;
+    color: var(--primary-green-dark);
     margin-bottom: 3px;
 }
 
@@ -539,7 +539,7 @@ a:hover {
    ADMIN QUICK SWITCH BAR ON PUBLIC SITE (ONLY FOR LOGGED-IN ADMINS)
    ========================================================================== */
 .admin-quick-switch-bar {
-    background: linear-gradient(90deg, #1b5e20, #2e7d32);
+    background: linear-gradient(90deg, var(--primary-green-dark), var(--primary-green));
     color: #ffffff;
     padding: 8px 0;
     font-size: 13.5px;
@@ -564,7 +564,7 @@ a:hover {
     align-items: center;
     gap: 8px;
     font-weight: 500;
-    color: #e8f5e9;
+    color: var(--primary-green-tint);
 }
 
 .btn-return-admin {
@@ -572,7 +572,7 @@ a:hover {
     align-items: center;
     gap: 6px;
     background-color: #ffffff;
-    color: #1b5e20;
+    color: var(--primary-green-dark);
     font-weight: 700;
     font-size: 12.5px;
     padding: 5px 14px;
@@ -593,7 +593,7 @@ a:hover {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
     color: #ffffff !important;
     font-weight: 700 !important;
     font-size: 13px !important;
@@ -605,7 +605,7 @@ a:hover {
 }
 
 .admin-nav-pill-btn:hover {
-    background-color: #1b5e20 !important;
+    background-color: var(--primary-green-dark) !important;
     transform: translateY(-1px);
 }
 

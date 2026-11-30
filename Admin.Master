@@ -12,6 +12,9 @@
     <link rel="stylesheet" href="<%= ResolveUrl("~/Content/market.css?v=20261129") %>" />
     <link rel="stylesheet" href="<%= ResolveUrl("~/Content/admin.css?v=20261129") %>" />
 
+    <%-- 100% Dynamic Theme Variables (Calculated from Database AdminSettings) --%>
+    <asp:Literal ID="litDynamicAdminThemeCss" runat="server" />
+
     <asp:ContentPlaceHolder ID="AdminHeadContent" runat="server">
     </asp:ContentPlaceHolder>
 </head>

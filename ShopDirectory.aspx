@@ -8,7 +8,7 @@
     <div class="content-container">
         <%-- Page Header (Page 14 of PDF) --%>
         <div style="margin-bottom: 24px;">
-            <h1 style="font-size: 26px; font-weight: 800; color: #1b5e20; margin-bottom: 4px;">
+            <h1 style="font-size: 26px; font-weight: 800; color: var(--primary-green-dark); margin-bottom: 4px;">
                 Trusted Shop Directory
             </h1>
             <p style="font-size: 14px; color: #5c6f5c;">
@@ -66,15 +66,15 @@
                     <div class="shop-card">
                         <div class="shop-card-left">
                             <div class="shop-chip-icon">
-                                <svg width="10" height="10" viewBox="0 0 10 10" fill="#2e7d32" style="display:block;">
+                                <svg width="10" height="10" viewBox="0 0 10 10" fill="var(--primary-green)" style="display:block;">
                                     <polygon points="5,1 9,8 1,8" />
                                 </svg>
                             </div>
                             <div class="shop-card-details">
-                                <h3><%# Eval("ShopName") %> <span style="font-size:11px; color:#2e7d32; font-weight:normal;">(Shop #<%# Eval("ShopNumber") %>)</span></h3>
+                                <h3><%# Eval("ShopName") %> <span style="font-size:11px; color:var(--primary-green); font-weight:normal;">(Shop #<%# Eval("ShopNumber") %>)</span></h3>
                                 <p style="font-weight: 600; color: #1a271a;"><%# Eval("ContactNumber") %></p>
                                 <p style="font-size: 11.5px; color: #586958; margin-top: 2px;">Owner: <%# Eval("OwnerName") %></p>
-                                <p style="font-size: 11.5px; color: #1b5e20; font-weight: 700; margin-top: 2px;">
+                                <p style="font-size: 11.5px; color: var(--primary-green-dark); font-weight: 700; margin-top: 2px;">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                                     <%# Eval("AssociatedYard") %>
                                 </p>

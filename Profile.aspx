@@ -21,7 +21,7 @@
                 
                 <%-- User Role Badge --%>
                 <div style="margin: 8px 0 12px; display: flex; justify-content: center;">
-                    <span class="profile-role-badge" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 20px; font-size: 13.5px; font-weight: 700; background-color: #e8f5e9; color: #1b5e20; border: 1.5px solid #a5d6a7; box-shadow: 0 2px 6px rgba(46, 125, 50, 0.08);">
+                    <span class="profile-role-badge" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 20px; font-size: 13.5px; font-weight: 700; background-color: var(--primary-green-tint); color: var(--primary-green-dark); border: 1.5px solid var(--primary-border); box-shadow: 0 2px 6px var(--primary-shadow-sm);">
                         <asp:Literal ID="litRoleBadge" runat="server">&#127793; Farmer</asp:Literal>
                     </span>
                 </div>
@@ -33,7 +33,7 @@
                 <div class="profile-menu-list">
                     <a href="<%= ResolveUrl("~/PersonalInfo.aspx") %>" class="profile-menu-item">
                         <div class="profile-item-left">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                 <circle cx="12" cy="7" r="4"></circle>
                             </svg>
@@ -46,7 +46,7 @@
 
                     <a href="<%= ResolveUrl("~/ChangePassword.aspx") %>" class="profile-menu-item">
                         <div class="profile-item-left">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
                                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                             </svg>
@@ -59,7 +59,7 @@
 
                     <a href="<%= ResolveUrl("~/HelpSupport.aspx") %>" class="profile-menu-item">
                         <div class="profile-item-left">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                                 <line x1="12" y1="17" x2="12.01" y2="17"></line>

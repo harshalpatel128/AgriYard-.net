@@ -15,13 +15,13 @@
         <div class="market-page-header">
             <div style="display: flex; align-items: center; gap: 12px;">
                 <span class="crop-icon-chip" style="width: 38px; height: 38px; display:inline-flex; align-items:center; justify-content:center;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
-                        <path d="M2 22s5.5-1.5 8.5-5.5C13.5 12.5 15 7 15 7s-5.5 1.5-9.5 5.5C1.5 16.5 2 22 2 22z" fill="#e8f5e9"></path>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+                        <path d="M2 22s5.5-1.5 8.5-5.5C13.5 12.5 15 7 15 7s-5.5 1.5-9.5 5.5C1.5 16.5 2 22 2 22z" fill="var(--primary-green-tint)"></path>
                         <path d="M12 12l8-8"></path>
                         <path d="M17 4l3 3"></path>
                     </svg>
                 </span>
-                <h1 style="font-size: 26px; font-weight: 800; color: #1b5e20;">
+                <h1 style="font-size: 26px; font-weight: 800; color: var(--primary-green-dark);">
                     <asp:Literal ID="litCropTitle" runat="server">Wheat</asp:Literal>
                 </h1>
             </div>
@@ -85,7 +85,7 @@
                                     <tr>
                                         <td><%# Eval("DateString") %></td>
                                         <td class="price-cell"><%# Eval("MinFormatted") %></td>
-                                        <td class="price-cell" style="color: #2e7d32;"><%# Eval("AvgFormatted") %></td>
+                                        <td class="price-cell" style="color: var(--primary-green);"><%# Eval("AvgFormatted") %></td>
                                         <td class="price-cell"><%# Eval("MaxFormatted") %></td>
                                     </tr>
                                 </ItemTemplate>

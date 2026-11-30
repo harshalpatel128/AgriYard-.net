@@ -39,7 +39,7 @@
 .admin-brand-title {
     font-size: 22px;
     font-weight: 800;
-    color: #1b5e20;
+    color: var(--primary-green-dark);
     text-decoration: none;
     letter-spacing: -0.5px;
 }
@@ -47,8 +47,8 @@
 .admin-badge-label {
     font-size: 13px;
     font-weight: 700;
-    color: #2e7d32;
-    background-color: #e8f5e9;
+    color: var(--primary-green);
+    background-color: var(--primary-green-tint);
     padding: 6px 14px;
     border-radius: 20px;
     display: inline-flex;
@@ -112,14 +112,14 @@
 
 .admin-nav-btn:hover {
     background-color: #eaf2ea;
-    color: #1b5e20;
+    color: var(--primary-green-dark);
 }
 
 /* Active Sidebar Pill Button (Figma solid green pill) */
 .admin-nav-btn.active {
-    background-color: var(--primary-green, #2e7d32);
+    background-color: var(--primary-green, var(--primary-green));
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+    box-shadow: 0 4px 12px var(--primary-shadow);
 }
 
 /* Main Content Workspace */
@@ -150,7 +150,7 @@
 .admin-stat-card {
     background-color: #ffffff;
     border: 1px solid #e2eae2;
-    border-left: 4px solid #2e7d32;
+    border-left: 4px solid var(--primary-green);
     border-radius: 14px;
     padding: 20px 24px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
@@ -201,7 +201,7 @@
 .admin-sub-commodity-title {
     font-size: 16px;
     font-weight: 700;
-    color: #1b5e20;
+    color: var(--primary-green-dark);
     margin-bottom: 12px;
 }
 
@@ -217,7 +217,7 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background-color: var(--primary-green, #2e7d32);
+    background-color: var(--primary-green, var(--primary-green));
     color: #ffffff;
     border: none;
     display: flex;
@@ -231,7 +231,7 @@
 }
 
 .admin-floating-check-btn:hover {
-    background-color: var(--primary-green-dark, #1b5e20);
+    background-color: var(--primary-green-dark, var(--primary-green-dark));
     transform: scale(1.05);
 }
 
@@ -257,7 +257,7 @@
 }
 
 .admin-tab-link.active {
-    color: #1b5e20;
+    color: var(--primary-green-dark);
     font-weight: 700;
 }
 
@@ -268,7 +268,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
     border-radius: 3px 3px 0 0;
 }
 
@@ -299,8 +299,8 @@
     width: 32px;
     height: 32px;
     border-radius: 6px;
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: var(--primary-green-tint);
+    color: var(--primary-green);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -336,11 +336,11 @@
 }
 
 .btn-icon-action.edit-icon {
-    color: #2e7d32;
+    color: var(--primary-green);
 }
 
 .btn-icon-action.edit-icon:hover {
-    background-color: #e8f5e9;
+    background-color: var(--primary-green-tint);
 }
 
 .btn-icon-action.delete-icon {
@@ -371,8 +371,8 @@
 }
 
 .user-status-badge.active-user {
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: var(--primary-green-tint);
+    color: var(--primary-green);
 }
 
 .user-status-badge.blocked-user {
@@ -415,7 +415,7 @@
 }
 
 .admin-settings-row:hover {
-    color: #1b5e20;
+    color: var(--primary-green-dark);
 }
 
 .admin-version-tag {
@@ -509,7 +509,7 @@ textarea.form-control {
 input.form-control:focus,
 select.form-control:focus,
 textarea.form-control:focus {
-    border-color: #2e7d32;
+    border-color: var(--primary-green);
     box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
 }
 
@@ -550,13 +550,13 @@ select.form-control {
 }
 
 .btn-primary {
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
     color: #ffffff;
     box-shadow: 0 4px 14px rgba(46, 125, 50, 0.22);
 }
 
 .btn-primary:hover {
-    background-color: #1b5e20;
+    background-color: var(--primary-green-dark);
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(46, 125, 50, 0.32);
     color: #ffffff;
@@ -564,13 +564,13 @@ select.form-control {
 
 .btn-outline {
     background-color: #ffffff;
-    color: #2e7d32;
-    border: 1.5px solid #2e7d32;
+    color: var(--primary-green);
+    border: 1.5px solid var(--primary-green);
 }
 
 .btn-outline:hover {
-    background-color: #e8f5e9;
-    color: #1b5e20;
+    background-color: var(--primary-green-tint);
+    color: var(--primary-green-dark);
 }
 
 .btn-danger-outline {
@@ -644,15 +644,15 @@ select.form-control {
     text-decoration: none;
     border: 1px solid #c8dcc8;
     background-color: #f5fbf5;
-    color: #2e7d32;
+    color: var(--primary-green);
     cursor: pointer;
     transition: all 0.15s ease;
 }
 
 .btn-table-action:hover {
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
     color: #ffffff;
-    border-color: #2e7d32;
+    border-color: var(--primary-green);
 }
 
 .btn-table-danger {
@@ -680,8 +680,8 @@ select.form-control {
 /* Status Badges */
 .trend-gain-tag,
 .badge-active {
-    background-color: #e8f5e9;
-    color: #2e7d32;
+    background-color: var(--primary-green-tint);
+    color: var(--primary-green);
     font-size: 12px;
     font-weight: 700;
     padding: 4px 12px;
@@ -736,9 +736,9 @@ select.form-control {
 
 .preset-chip:hover,
 .preset-chip.active {
-    background-color: #e8f5e9;
-    border-color: #2e7d32;
-    color: #1b5e20;
+    background-color: var(--primary-green-tint);
+    border-color: var(--primary-green);
+    color: var(--primary-green-dark);
     font-weight: 700;
 }
 

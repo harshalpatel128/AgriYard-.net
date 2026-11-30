@@ -65,12 +65,16 @@ END
 IF EXISTS (SELECT 1 FROM AdminSettings WHERE SettingKey = 'AdminPassword')
     UPDATE AdminSettings SET SettingValue = 'H@rsh@l12' WHERE SettingKey = 'AdminPassword';
 ELSE
-    INSERT INTO AdminSettings (SettingKey, SettingValue, Description) VALUES ('AdminPassword', 'H@rsh@l12', 'Master Admin Password');
+    INSERT INTO AdminSettings (SettingKey, SettingValue, SettingDescription, UpdatedAt) VALUES ('AdminPassword', 'H@rsh@l12', 'Master Admin Password', GETDATE());
 
 IF EXISTS (SELECT 1 FROM AdminSettings WHERE SettingKey = 'AdminEmail')
     UPDATE AdminSettings SET SettingValue = 'hdobariya343@rku.ac.in' WHERE SettingKey = 'AdminEmail';
 ELSE
-    INSERT INTO AdminSettings (SettingKey, SettingValue, Description) VALUES ('AdminEmail', 'hdobariya343@rku.ac.in', 'Master Admin Email');
+    INSERT INTO AdminSettings (SettingKey, SettingValue, SettingDescription, UpdatedAt) VALUES ('AdminEmail', 'hdobariya343@rku.ac.in', 'Master Admin Email', GETDATE());
+
+IF NOT EXISTS (SELECT 1 FROM AdminSettings WHERE SettingKey = 'ThemePrimaryColor')
+    INSERT INTO AdminSettings (SettingKey, SettingValue, SettingDescription, UpdatedAt) VALUES ('ThemePrimaryColor', '#2E7D32', 'Active Website Brand Color (Hex)', GETDATE());
+
 ";
                 ExecuteNonQuery(upsertAdminSql);
             }

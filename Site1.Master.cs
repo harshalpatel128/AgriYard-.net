@@ -12,8 +12,23 @@ namespace AgriYard
         // Property to allow individual pages to explicitly override the active section
         public string ActivePageKey { get; set; }
 
+        protected global::System.Web.UI.WebControls.Literal litDynamicThemeCss;
+
+        protected void Page_Init(object sender, EventArgs e)
+        {
+            if (litDynamicThemeCss != null)
+            {
+                litDynamicThemeCss.Text = string.Format("<style id=\"dynamic-theme-style\">{0}</style>", AgriYard.Data.ThemeHelper.GetDynamicThemeCss());
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (litDynamicThemeCss != null && string.IsNullOrEmpty(litDynamicThemeCss.Text))
+            {
+                litDynamicThemeCss.Text = string.Format("<style id=\"dynamic-theme-style\">{0}</style>", AgriYard.Data.ThemeHelper.GetDynamicThemeCss());
+            }
+
             if (string.IsNullOrEmpty(ActivePageKey))
             {
                 DetermineActivePageFromUrl();

@@ -13,6 +13,9 @@
     <link rel="stylesheet" href="~/Content/dashboard.css" />
     <link rel="stylesheet" href="~/Content/market.css" />
 
+    <%-- 100% Dynamic Theme Variables (Calculated from Database AdminSettings) --%>
+    <asp:Literal ID="litDynamicThemeCss" runat="server" />
+
     <asp:ContentPlaceHolder ID="HeadContent" runat="server">
     </asp:ContentPlaceHolder>
 </head>
@@ -98,7 +101,7 @@
                     <li><a href="<%= ResolveUrl("~/Login.aspx") %>" class="mobile-nav-link">Login / Sign Up</a></li>
                     <% } %>
                     <% if (IsAdminLoggedIn()) { %>
-                    <li><a href="<%= ResolveUrl("~/AdminDashboard.aspx") %>" class="mobile-nav-link" style="color: #2e7d32; font-weight: 700;">&#8592; Return to Admin Portal</a></li>
+                    <li><a href="<%= ResolveUrl("~/AdminDashboard.aspx") %>" class="mobile-nav-link" style="color: var(--primary-green); font-weight: 700;">&#8592; Return to Admin Portal</a></li>
                     <% } %>
                 </ul>
             </div>
